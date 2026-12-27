@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#06080d">
-<meta name="application-version" content="4.3.0">
+<meta name="application-version" content="4.4.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -245,6 +245,108 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 /* ---------- DASHBOARD HERO & QUICK ACTIONS ---------- */
+/* ---------- BIG PROFILE HERO & GLOWING XP RING ---------- */
+.hero-avatar-stage {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 6px 0 4px;
+}
+.profile-ring-wrap {
+  position: relative;
+  width: 132px; height: 132px;
+  display: grid; place-items: center;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.profile-xp-svg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 7;
+}
+.ring-progress {
+  fill: none;
+  stroke: url(#xpRingGrad);
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.75s var(--ease);
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+.ring-liquid-glow {
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.55;
+  transition: stroke-dashoffset 0.75s var(--ease);
+  filter: drop-shadow(0 0 12px var(--glow));
+}
+.profile-photo-btn {
+  position: relative; z-index: 2;
+  width: 106px; height: 106px;
+  border-radius: 50%;
+  padding: 0; border: 2px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--deep), var(--accent) 22%), #070b14);
+  overflow: hidden;
+  display: grid; place-items: center;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65);
+}
+.profile-photo-btn img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.profile-photo-btn.has-photo img { display: block; }
+.profile-photo-btn.has-photo .photo-initials { display: none; }
+.photo-initials {
+  font-size: 32px; font-weight: 900; color: var(--glow); letter-spacing: -0.02em;
+}
+.photo-cam-badge {
+  position: absolute; right: 2px; bottom: 2px; z-index: 3;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 13px;
+  background: #0e1422; border: 1.5px solid var(--accent);
+  color: var(--glow);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+.hero-center-name {
+  font-size: 20px; font-weight: 850; line-height: 1.2; letter-spacing: -0.01em;
+}
+.hero-center-meta {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
+  margin-top: 4px; font-size: 12px; color: var(--text-2);
+}
+.hero-live-age {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 8px; padding: 4px 11px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--glow);
+}
+.hero-lvl-row {
+  display: flex; align-items: baseline; justify-content: center; gap: 8px;
+  margin-top: 10px;
+}
+.hero-lvl-row small {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent);
+}
+.hero-lvl-row strong {
+  font-size: 24px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--accent), transparent 45%);
+}
+.hero-ring-pct {
+  font-size: 11px; font-weight: 750; color: var(--good-bright);
+  padding: 2px 7px; border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
 .hero {
   position: relative; overflow: hidden; border-radius: 22px; padding: 16px; margin-bottom: 10px;
   border: 1px solid color-mix(in srgb, var(--accent), transparent 36%);
@@ -874,31 +976,54 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
     </div>
 
     <div class="hero">
-      <div class="hero-top">
-        <div class="hero-id">
-          <div class="avatar" id="avatar">AK</div>
-          <div style="min-width:0">
-            <div class="hero-name" id="heroName">Hunter</div>
-            <div class="hero-meta">
-              <span id="heroMeta">F-Rank · Awakened</span>
-              <span class="rec-badge" id="heroRecoveryBadge" style="display:none">RECOVERY</span>
-            </div>
-          </div>
+      <div class="hero-avatar-stage">
+        <div class="profile-ring-wrap" onclick="document.getElementById('profilePhotoInput').click()" title="Tap to set profile photo">
+          <svg class="profile-xp-svg" viewBox="0 0 132 132" aria-hidden="true">
+            <defs>
+              <linearGradient id="xpRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:var(--accent)"/>
+                <stop offset="100%" style="stop-color:var(--glow)"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="66" cy="66" r="59"/>
+            <circle class="ring-progress" id="xpRingProgress" cx="66" cy="66" r="59" stroke-dasharray="370.71" stroke-dashoffset="370.71"/>
+            <circle class="ring-liquid-glow" id="xpRingGlow" cx="66" cy="66" r="59" stroke-dasharray="370.71" stroke-dashoffset="370.71"/>
+          </svg>
+          <button type="button" class="profile-photo-btn" id="profilePhotoBtn" aria-label="Change profile photo">
+            <img id="heroPhoto" alt="Profile photo">
+            <span class="photo-initials" id="avatar">AK</span>
+          </button>
+          <span class="photo-cam-badge" aria-hidden="true">📷</span>
         </div>
-        <div class="hero-lvl">
+        <input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="handleProfilePhotoUpload(event)">
+
+        <div class="hero-center-name" id="heroName">Hunter</div>
+        <div class="hero-center-meta">
+          <span id="heroMeta">F-Rank · Awakened</span>
+          <span class="rec-badge" id="heroRecoveryBadge" style="display:none">RECOVERY</span>
+        </div>
+
+        <div class="hero-live-age" id="heroLiveAgeWrap">
+          <span>🎂</span>
+          <span id="heroLiveAge">Set DOB in System</span>
+        </div>
+
+        <div class="hero-lvl-row">
           <small>LEVEL</small>
           <strong id="heroLevel">1</strong>
+          <span class="hero-ring-pct" id="xpPct">0%</span>
         </div>
       </div>
-      <div class="hero-motto" id="heroMotto"></div>
+
+      <div class="hero-motto" id="heroMotto" style="text-align:center;margin:8px 0 12px"></div>
       <div class="xp-meta">
         <span id="xpText">0 / 150 XP</span>
-        <span id="xpPct">0%</span>
+        <span id="nextRankText">Next: E · Lv 11</span>
       </div>
       <div class="xp-track"><div class="xp-fill" id="xpBar"><span class="xp-wave"></span><span class="xp-wave back"></span><span class="xp-bubble b1"></span><span class="xp-bubble b2"></span><span class="xp-bubble b3"></span></div></div>
       <div class="hero-foot">
         <span id="totalXpText">Total · 0 XP</span>
-        <span id="nextRankText">Next: E · Lv 11</span>
+        <span style="font-size:10.5px;color:var(--muted)">Tap photo to change</span>
       </div>
     </div>
 
@@ -1105,7 +1230,7 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
     <div class="card">
       <div class="card-head">
         <div><h2>Hunter Profile</h2><small id="ageLiveText">Live age</small></div>
-        <button class="btn btn-primary btn-sm" onclick="saveProfile()">Save</button>
+        <div class="row"><button class="btn btn-sm" onclick="removeProfilePhoto()">Remove Photo</button><button class="btn btn-primary btn-sm" onclick="saveProfile()">Save</button></div>
       </div>
       <div class="form-grid">
         <div class="field"><label>Display Name</label><input id="pName" maxlength="60"></div>
@@ -1663,6 +1788,21 @@ function renderHome(){
   document.getElementById('xpText').textContent=`${state.xp.toLocaleString()} / ${need.toLocaleString()} XP`;
   document.getElementById('xpPct').textContent=`${Math.floor(pct)}%`;
   document.getElementById('xpBar').style.width=pct+'%';
+  // Animate glowing circular XP ring around profile photo (r = 59 -> C = 2*pi*59 = 370.71)
+  const CIRC = 2 * Math.PI * 59;
+  const offset = CIRC * (1 - Math.max(0, Math.min(100, pct)) / 100);
+  const ringEl = document.getElementById('xpRingProgress');
+  const glowEl = document.getElementById('xpRingGlow');
+  if (ringEl) ringEl.style.strokeDashoffset = offset.toFixed(2);
+  if (glowEl) glowEl.style.strokeDashoffset = offset.toFixed(2);
+  // Live age inside hero card
+  const ageWrap = document.getElementById('heroLiveAgeWrap');
+  const ageEl = document.getElementById('heroLiveAge');
+  if (ageWrap && ageEl) {
+    ageWrap.style.display = state.profile.showAge === 'no' ? 'none' : 'inline-flex';
+    ageEl.textContent = ageText();
+  }
+  applyProfilePhotoUI();
   document.getElementById('totalXpText').textContent=`Total · ${state.totalXp.toLocaleString()} XP`;
   document.getElementById('nextRankText').textContent=nr?`Next: ${nr.r} · Lv ${nr.min}`:'Max rank';
 
@@ -2366,12 +2506,64 @@ function openDB(){return new Promise((res,rej)=>{if(!('indexedDB' in window))ret
 function dbPut(rank,dataUrl){return new Promise((res,rej)=>{let tx=assistantDb.transaction('rankArtwork','readwrite');tx.objectStore('rankArtwork').put({rank,dataUrl,updatedAt:Date.now()});tx.oncomplete=res;tx.onerror=rej})}
 function dbDel(rank){return new Promise((res,rej)=>{let tx=assistantDb.transaction('rankArtwork','readwrite');tx.objectStore('rankArtwork').delete(rank);tx.oncomplete=res;tx.onerror=rej})}
 function dbAll(){return new Promise((res,rej)=>{let tx=assistantDb.transaction('rankArtwork','readonly'),q=tx.objectStore('rankArtwork').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=rej})}
+
+let profilePhotoCache = '';
+function applyProfilePhotoUI(){
+  const btn = document.getElementById('profilePhotoBtn');
+  const img = document.getElementById('heroPhoto');
+  if(!btn || !img) return;
+  if(profilePhotoCache){
+    if(img.dataset.src !== profilePhotoCache){
+      img.dataset.src = profilePhotoCache;
+      img.src = profilePhotoCache;
+    }
+    btn.classList.add('has-photo');
+  } else {
+    btn.classList.remove('has-photo');
+    img.removeAttribute('src');
+    img.dataset.src = '';
+  }
+}
+function handleProfilePhotoUpload(e){
+  const f = e && e.target && e.target.files && e.target.files[0];
+  if(!f) return;
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 10*1024*1024){
+    notify('Use PNG, JPG, or WebP ≤ 10 MB');
+    e.target.value = '';
+    return;
+  }
+  const rd = new FileReader();
+  rd.onload = async () => {
+    const dataUrl = String(rd.result || '');
+    if(!dataUrl) return;
+    profilePhotoCache = dataUrl;
+    applyProfilePhotoUI();
+    try{
+      if(assistantDb) await dbPut('PROFILE_PHOTO', dataUrl);
+      notify('Profile photo updated');
+    }catch(err){
+      notify('Photo set for this session');
+    }
+    e.target.value = '';
+  };
+  rd.readAsDataURL(f);
+}
+async function removeProfilePhoto(){
+  profilePhotoCache = '';
+  try{ if(assistantDb) await dbDel('PROFILE_PHOTO'); }catch(e){}
+  applyProfilePhotoUI();
+  notify('Profile photo removed');
+}
+
 async function prepareArtwork(){
   try{
     await openDB();
     const all=await dbAll();
     assistantArtCache={};
-    for(const item of all)if(item?.rank&&item?.dataUrl)assistantArtCache[item.rank]=item.dataUrl;
+    for(const item of all){
+      if(item?.rank==='PROFILE_PHOTO' && item?.dataUrl) profilePhotoCache = item.dataUrl;
+      else if(item?.rank && item?.dataUrl) assistantArtCache[item.rank] = item.dataUrl;
+    }
   }catch(e){}
 }
 function setAssistantImage(rank){
