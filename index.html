@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#06080d">
-<meta name="application-version" content="4.4.0">
+<meta name="application-version" content="4.13.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -462,87 +462,83 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .hm-tile.rec { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.5); color: #bae6fd; }
 .hm-tile.today { outline: 1.5px solid var(--accent); outline-offset: 1px; }
 
-/* ---------- HABIT TRACKER ---------- */
-.habit-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-.h-stat { background: var(--glass); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 10px 12px; }
-.h-stat small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
-.h-stat strong { display: block; font-size: 19px; font-weight: 850; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.h-stat strong.good { color: var(--good-bright); }
-.h-stat strong.accent { color: var(--accent); }
-
-.habit-list { display: grid; gap: 10px; }
-.habit-card {
-  position: relative; background: var(--glass); border: 1px solid var(--border); border-radius: var(--r-xl);
-  padding: 14px; transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+/* ---------- HABIT TRACKER (ULTRA-MINIMAL) ---------- */
+.habit-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; margin-bottom: 12px;
+  border-radius: 14px; border: 1px solid var(--border); background: var(--glass);
+  font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
 }
-.habit-card.done { border-color: rgba(52, 211, 153, 0.34); background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(13, 17, 25, 0.85) 60%); }
-.habit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.habit-summary b { color: var(--text); font-weight: 800; }
+.habit-summary .good { color: var(--good-bright); }
+.habit-summary .accent { color: var(--accent); }
+
+.habit-list {
+  border-radius: 16px; border: 1px solid var(--border); background: var(--glass);
+  overflow: hidden;
+}
+.habit-card {
+  padding: 12px 14px; border-bottom: 1px solid var(--border);
+  transition: background 0.16s var(--ease);
+}
+.habit-card:last-child { border-bottom: 0; }
+.habit-card.done { background: rgba(16, 185, 129, 0.045); }
+.habit-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .habit-info { min-width: 0; flex: 1; }
 .habit-title-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.habit-title { font-size: 15.5px; font-weight: 750; line-height: 1.25; color: var(--text); }
-.streak-badge {
-  display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px;
-  font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
-  background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(245, 158, 11, 0.32); color: #fbbf24;
-}
-.streak-badge.zero { background: rgba(255, 255, 255, 0.04); border-color: var(--border); color: var(--muted); }
-.habit-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; font-size: 11px; color: var(--muted); }
+.habit-title { font-size: 14.5px; font-weight: 700; line-height: 1.25; color: var(--text); }
+.habit-card.done .habit-title { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(16, 185, 129, 0.45); }
+.habit-streak-txt { font-size: 11px; font-weight: 750; color: var(--gold); font-variant-numeric: tabular-nums; }
+.habit-streak-txt.zero { color: var(--muted); font-weight: 600; }
+.habit-meta { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
 .habit-meta .xp-tag { color: var(--accent); font-weight: 700; }
 
 .check-ring {
-  width: 46px; height: 46px; flex: 0 0 46px; border-radius: 50%;
-  border: 2px solid var(--border-strong); background: rgba(255, 255, 255, 0.03); color: var(--muted);
+  width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%;
+  border: 1.6px solid var(--border-strong); background: transparent; color: var(--muted);
   display: grid; place-items: center;
-  transition: transform 0.14s var(--ease), background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+  transition: transform 0.14s var(--ease), background 0.2s, border-color 0.2s, color 0.2s;
 }
-.check-ring svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.check-ring:active { transform: scale(0.9); }
-.check-ring.checked {
-  background: var(--good); border-color: var(--good-bright); color: #032217;
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.38); animation: checkPop 0.28s var(--ease);
-}
+.check-ring svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.check-ring:active { transform: scale(0.92); }
+.check-ring.checked { background: var(--good); border-color: var(--good); color: #ffffff; animation: checkPop 0.24s var(--ease); }
 
-.week-strip {
-  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 12px; padding: 8px 6px;
-  border-radius: 12px; background: rgba(6, 8, 13, 0.55); border: 1px solid rgba(255, 255, 255, 0.05);
+.habit-sub-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 8px;
 }
-.w-day { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.w-day small { font-size: 9.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
-.w-day.is-today small { color: var(--accent); font-weight: 800; }
-.w-dot {
-  width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
-  font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
-  border: 1px solid rgba(255, 255, 255, 0.07); background: rgba(255, 255, 255, 0.025); color: var(--muted);
+.habit-link-btn {
+  border: 0; background: transparent; padding: 0;
+  font-size: 11px; font-weight: 650; color: var(--muted);
 }
-.w-dot.done { background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.5); color: var(--good-bright); }
-.w-dot.missed { background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.28); color: #fb7185; }
-.w-dot.recovery { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); color: #7dd3fc; }
-.w-day.is-today .w-dot { outline: 1.5px solid var(--accent); outline-offset: 1px; }
-
-.habit-progress { margin-top: 11px; }
-.hp-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); margin-bottom: 5px; font-variant-numeric: tabular-nums; }
-.hp-track { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-.hp-track span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--good-bright)); transition: width 0.45s var(--ease); }
-
-.habit-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.habit-link-btn:hover { color: var(--accent); }
 .claim-btn {
-  display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
-  border: 1px solid #6ee7b7; background: var(--good); color: #022015; font-size: 11.5px; font-weight: 850;
-  animation: claimGlow 2.2s infinite;
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--good); background: var(--good); color: #ffffff; font-size: 10.5px; font-weight: 800;
 }
-.claim-btn:active { transform: scale(0.95); }
 
-.milestone-drawer { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
-.milestone-drawer.open { display: block; animation: fadeSlide 0.2s var(--ease); }
-.m-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.m-chip {
-  display: flex; align-items: center; justify-content: space-between; padding: 7px 9px; border-radius: 9px;
-  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.025); font-size: 11px;
-  font-variant-numeric: tabular-nums; color: var(--muted);
+.habit-drawer {
+  display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
 }
-.m-chip strong { font-size: 11px; }
-.m-chip.claimable { background: rgba(16, 185, 129, 0.2); border-color: var(--good-bright); color: #ecfdf5; cursor: pointer; }
-.m-chip.claimed { background: rgba(16, 185, 129, 0.08); border-color: rgba(52, 211, 153, 0.25); color: var(--good-bright); }
+.habit-drawer.open { display: block; }
+.week-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; }
+.w-day { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.w-day small { font-size: 9px; color: var(--muted); text-transform: uppercase; }
+.w-dot {
+  width: 100%; max-width: 30px; height: 20px; border-radius: 6px; display: grid; place-items: center;
+  font-size: 9.5px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+}
+.w-dot.done { background: rgba(16, 185, 129, 0.2); border-color: var(--good); color: var(--good-bright); }
+.w-dot.missed { background: rgba(244, 63, 94, 0.1); border-color: rgba(244, 63, 94, 0.25); color: var(--bad); }
+.w-dot.recovery { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); color: #0284c7; }
+.w-day.is-today .w-dot { outline: 1.5px solid var(--accent); outline-offset: -1px; }
+.m-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.m-chip {
+  display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface-2); font-size: 10.5px; color: var(--muted);
+}
+.m-chip.claimable { background: rgba(16, 185, 129, 0.16); border-color: var(--good); color: var(--good-bright); cursor: pointer; }
+.m-chip.claimed { background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25); color: var(--good-bright); }
 
 /* ---------- QUESTS ---------- */
 .seg-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-bottom: 11px; }
@@ -838,6 +834,319 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   font-size: 15px;
 }
 
+
+/* ---------- NATIVE 2027 DUAL SAVINGS CHALLENGE ---------- */
+.sav-summary-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px;
+}
+.sav-stat-card {
+  background: var(--glass); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 12px 13px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.sav-stat-card.hero-sav {
+  border-color: color-mix(in srgb, var(--accent), transparent 45%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--deep), transparent 15%), rgba(11, 15, 24, 0.94));
+}
+.sav-stat-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.sav-stat-val { font-size: 19px; font-weight: 850; margin-top: 3px; font-variant-numeric: tabular-nums; color: var(--text); }
+.sav-stat-card.hero-sav .sav-stat-val { color: var(--glow); }
+.sav-stat-sub { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.sav-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 8px; }
+.sav-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--good-bright)); transition: width 0.35s var(--ease); }
+
+.sav-payday-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.sav-payday-card {
+  text-align: left; padding: 11px 12px; border-radius: 13px;
+  border: 1px solid var(--border); background: rgba(10, 14, 22, 0.72);
+  display: flex; flex-direction: column; gap: 4px;
+  transition: transform 0.12s var(--ease), border-color 0.2s, background 0.2s;
+}
+.sav-payday-card:active { transform: scale(0.97); }
+.sav-payday-card.ticked {
+  border-color: rgba(52, 211, 153, 0.48);
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(10, 14, 22, 0.88));
+}
+.sav-payday-top { display: flex; justify-content: space-between; align-items: center; }
+.sav-payday-month { font-size: 12px; font-weight: 700; color: var(--text-2); }
+.sav-check {
+  width: 19px; height: 19px; border-radius: 50%; border: 1.5px solid var(--border-strong);
+  display: grid; place-items: center; font-size: 10px; font-weight: 900; color: transparent;
+}
+.sav-payday-card.ticked .sav-check { background: var(--good); border-color: var(--good-bright); color: #022015; }
+.sav-payday-amt { font-size: 17px; font-weight: 850; color: var(--accent); font-variant-numeric: tabular-nums; }
+.sav-payday-card.ticked .sav-payday-amt { color: var(--good-bright); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.sav-payday-meta { font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: 4px; margin-top: 2px; }
+
+.sav-month-card {
+  border: 1px solid var(--border); border-radius: 15px; background: rgba(10, 13, 20, 0.72);
+  overflow: hidden; margin-bottom: 10px;
+}
+.sav-month-head {
+  padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
+  background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--border);
+}
+.sav-month-head h4 { margin: 0; font-size: 13.5px; font-weight: 750; }
+.sav-month-head small { font-size: 10.5px; color: var(--muted); }
+.sav-month-stats { text-align: right; font-variant-numeric: tabular-nums; }
+.sav-month-stats strong { display: block; font-size: 12.5px; color: var(--accent); }
+.sav-month-stats span { font-size: 10px; color: var(--muted); }
+.sav-days-grid {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; padding: 10px;
+}
+.sav-day-box {
+  position: relative; padding: 7px 3px; border-radius: 9px; text-align: center;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.025);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 52px; transition: transform 0.1s, border-color 0.15s, background 0.15s;
+}
+.sav-day-box:active { transform: scale(0.94); }
+.sav-day-box.high { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.07); }
+.sav-day-box.ticked { border-color: rgba(52, 211, 153, 0.52); background: rgba(16, 185, 129, 0.16); }
+.sav-day-box.ticked .sav-d-amt { color: var(--good-bright); text-decoration: line-through; }
+.sav-day-box.filtered-out { display: none; }
+.sav-d-date { font-size: 9px; color: var(--muted); font-weight: 600; }
+.sav-d-amt { font-size: 11.5px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.sav-d-chk {
+  position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--good); color: #022015; font-size: 8px; font-weight: 900;
+  display: none; place-items: center;
+}
+.sav-day-box.ticked .sav-d-chk { display: grid; }
+
+/* ---------- ROLLING SNAPSHOTS & DIFF PREVIEW ---------- */
+.snapshot-list { display: grid; gap: 7px; margin-top: 8px; }
+.snapshot-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 11px; border-radius: 11px; border: 1px solid var(--border);
+  background: rgba(8, 11, 18, 0.65); font-size: 11.5px;
+}
+.snapshot-row strong { display: block; font-size: 12px; color: var(--text); }
+.snapshot-row small { color: var(--muted); font-size: 10.5px; }
+.diff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 14px; }
+.diff-box {
+  padding: 10px; border-radius: 11px; border: 1px solid var(--border);
+  background: rgba(7, 10, 16, 0.78); font-size: 11.5px;
+}
+.diff-box small { display: block; font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.diff-box strong { display: block; font-size: 14px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.diff-box .delta-pos { color: var(--good-bright); }
+.diff-box .delta-neg { color: #fb7185; }
+
+
+/* ---------- LIGHT MODE COLOR SYSTEM ---------- */
+:root[data-theme="light"] {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-2: #f4f7fb;
+  --glass: rgba(255, 255, 255, 0.88);
+  --glass-heavy: rgba(255, 255, 255, 0.94);
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+  --good: #059669;
+  --good-bright: #047857;
+  --bad: #e11d48;
+  --gold: #d97706;
+}
+:root[data-theme="light"] body {
+  background:
+    radial-gradient(520px 340px at 88% -8%, color-mix(in srgb, var(--accent), transparent 84%), transparent 70%),
+    radial-gradient(420px 300px at 0% 100%, color-mix(in srgb, var(--accent), transparent 90%), transparent 72%),
+    var(--bg);
+}
+:root[data-theme="light"] .topbar {
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+}
+:root[data-theme="light"] .rank-crest {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent), #ffffff 82%), #ffffff);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent), transparent 76%);
+}
+:root[data-theme="light"] .hero {
+  background:
+    radial-gradient(300px 180px at 90% 0%, color-mix(in srgb, var(--accent), transparent 80%), transparent 70%),
+    linear-gradient(145deg, #ffffff, color-mix(in srgb, var(--accent), #f8fafc 88%));
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  animation: none;
+}
+:root[data-theme="light"] .hero-lvl-row strong,
+:root[data-theme="light"] .hero-lvl strong {
+  text-shadow: none;
+}
+:root[data-theme="light"] .profile-photo-btn {
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent), #ffffff 78%), #e2e8f0);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: inset 0 0 10px rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="light"] .photo-initials { color: color-mix(in srgb, var(--accent), #0f172a 45%); }
+:root[data-theme="light"] .photo-cam-badge { background: #ffffff; color: var(--accent); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18); }
+:root[data-theme="light"] .hero-live-age { background: rgba(15, 23, 42, 0.05); border-color: rgba(15, 23, 42, 0.12); color: var(--text-2); }
+:root[data-theme="light"] .xp-track,
+:root[data-theme="light"] .hp-track,
+:root[data-theme="light"] .stat-track,
+:root[data-theme="light"] .p-bar-track,
+:root[data-theme="light"] .sav-track {
+  background: rgba(15, 23, 42, 0.09); border-color: rgba(15, 23, 42, 0.06); box-shadow: none;
+}
+:root[data-theme="light"] .ring-track { stroke: rgba(15, 23, 42, 0.1); }
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .kpi,
+:root[data-theme="light"] .h-stat,
+:root[data-theme="light"] .habit-card,
+:root[data-theme="light"] .dash-action,
+:root[data-theme="light"] .sav-stat-card {
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+}
+:root[data-theme="light"] .quest-row,
+:root[data-theme="light"] .week-strip,
+:root[data-theme="light"] .sav-month-card,
+:root[data-theme="light"] .sav-payday-card,
+:root[data-theme="light"] .snapshot-row,
+:root[data-theme="light"] .diff-box,
+:root[data-theme="light"] .node-inspector,
+:root[data-theme="light"] .title-chip,
+:root[data-theme="light"] .rank-tile,
+:root[data-theme="light"] .sticker-card:not(.earned) {
+  background: #f8fafc;
+}
+:root[data-theme="light"] .sticker-card.earned {
+  background: radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--sc, #f59e0b), transparent 82%), transparent 68%), #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+:root[data-theme="light"] .sticker-card.earned .sticker-emblem {
+  border-color: var(--sc, #f59e0b);
+  background: color-mix(in srgb, var(--sc, #f59e0b), #ffffff 80%);
+}
+:root[data-theme="light"] .field input,
+:root[data-theme="light"] .field select,
+:root[data-theme="light"] .field textarea {
+  background: #f8fafc; color: var(--text); border-color: var(--border-strong);
+}
+:root[data-theme="light"] .constellation-wrap {
+  background: radial-gradient(560px 320px at 14% 50%, color-mix(in srgb, var(--accent), transparent 88%), transparent 70%), #f1f5f9;
+}
+:root[data-theme="light"] .node-label {
+  color: #1e293b; text-shadow: 0 1px 3px rgba(255,255,255,0.95);
+}
+:root[data-theme="light"] .node-orb:not(.unlocked):not(.ready):not(.root-core) {
+  background: #e2e8f0; border-color: #94a3b8; color: #475569;
+}
+:root[data-theme="light"] .dock {
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+}
+:root[data-theme="light"] .sheet { background: #ffffff; color: var(--text); }
+:root[data-theme="light"] .speech { background: rgba(255,255,255,0.96); color: var(--text); }
+:root[data-theme="light"] .toast { background: #0f172a; color: #f8fafc; }
+:root[data-theme="light"] .recovery-banner { background: rgba(14, 165, 233, 0.12); }
+:root[data-theme="light"] .recovery-banner strong { color: #0369a1; }
+:root[data-theme="light"] .recovery-banner small { color: #0284c7; }
+:root[data-theme="light"] .status-pill.upcoming { color: #92400e; background: rgba(245, 158, 11, 0.18); }
+:root[data-theme="light"] .status-pill.ended { color: #475569; }
+:root[data-theme="light"] .sav-stat-card.hero-sav {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent), #ffffff 82%), #ffffff);
+}
+:root[data-theme="light"] .sav-stat-card.hero-sav .sav-stat-val { color: var(--accent); }
+:root[data-theme="light"] .cal-cell.active { color: #0f172a; }
+:root[data-theme="light"] .btn-primary { color: #fff; }
+:root[data-theme="light"] .btn-danger { color: #be123c; background: rgba(244, 63, 94, 0.1); }
+:root[data-theme="light"] .icon-btn { background: rgba(15, 23, 42, 0.04); }
+
+/* ---------- HAMBURGER DRAWER MENU ---------- */
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 65;
+  background: rgba(3, 6, 12, 0.56);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.24s var(--ease);
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.nav-drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 66;
+  width: min(300px, 84vw);
+  padding: calc(18px + var(--safe-t)) 16px calc(20px + var(--safe-b));
+  background: var(--glass-heavy);
+  backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border-right: 1px solid var(--border-strong);
+  box-shadow: 16px 0 44px rgba(0, 0, 0, 0.45);
+  transform: translateX(-105%);
+  transition: transform 0.28s var(--ease);
+  display: flex; flex-direction: column; gap: 14px;
+  overflow-y: auto;
+}
+.nav-drawer.open { transform: translateX(0); }
+
+.drawer-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.drawer-profile {
+  display: flex; align-items: center; gap: 11px; min-width: 0;
+}
+.drawer-avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; overflow: hidden;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--deep), var(--accent) 18%);
+  font-weight: 900; font-size: 15px; color: var(--glow);
+}
+.drawer-avatar img { width: 100%; height: 100%; object-fit: cover; display: none; }
+.drawer-avatar.has-photo img { display: block; }
+.drawer-avatar.has-photo span { display: none; }
+.drawer-name { font-size: 14.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.drawer-sub { font-size: 11px; color: var(--muted); }
+
+.drawer-section-label {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); padding: 0 6px; margin-bottom: -6px;
+}
+.drawer-list { display: grid; gap: 5px; }
+.drawer-item {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 12px; border-radius: 13px;
+  border: 1px solid transparent; background: transparent; color: var(--text);
+  font-size: 13.5px; font-weight: 650; text-align: left;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.drawer-item:active { transform: scale(0.97); }
+.drawer-item:hover { background: rgba(128, 128, 128, 0.08); border-color: var(--border); }
+.drawer-item-left { display: flex; align-items: center; gap: 10px; }
+.drawer-item-icon { width: 22px; text-align: center; font-size: 16px; }
+
+.theme-toggle-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text-2);
+}
+.drawer-footer {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
+  font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; align-items: center;
+}
+
+
+/* ---------- MINIMAL STROKE ICONS ---------- */
+.ui-icon {
+  width: 17px; height: 17px;
+  stroke: currentColor; stroke-width: 1.85;
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0; display: inline-block; vertical-align: middle;
+}
+.dash-action .ui-icon { width: 15px; height: 15px; }
+.photo-cam-badge .ui-icon { width: 14px; height: 14px; }
+.drawer-item-icon {
+  width: 22px; height: 22px; display: grid; place-items: center;
+  color: var(--text-2);
+}
+.drawer-item:hover .drawer-item-icon { color: var(--accent); }
+.drawer-profile-card {
+  cursor: pointer; border-radius: 14px; padding: 8px; margin: -8px;
+  transition: background 0.15s;
+}
+.drawer-profile-card:hover { background: rgba(128, 128, 128, 0.08); }
+
 /* ---------- FORMS & SYSTEM ---------- */
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .field { display: grid; gap: 5px; }
@@ -914,11 +1223,153 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-.ceremony { position: fixed; inset: 0; z-index: 70; display: none; place-items: center; text-align: center; padding: 24px; background: radial-gradient(circle, color-mix(in srgb, var(--deep), #05070d 25%), rgba(4, 6, 12, 0.97) 72%); }
-.ceremony.show { display: grid; animation: fadeSlide 0.35s var(--ease); }
-.ceremony .big-rank { font-size: clamp(82px, 22vw, 150px); font-weight: 950; color: var(--accent); text-shadow: 0 0 42px var(--glow); line-height: 1; }
-.ceremony h2 { margin: 8px 0; font-size: 24px; }
-.ceremony p { color: var(--text-2); margin: 0 0 18px; }
+/* ---------- RANK PROMOTE & DEMOTE CEREMONY + ASSISTANT REVEAL ---------- */
+@keyframes arrowRise {
+  0% { transform: translateY(14px); opacity: 0; }
+  35% { opacity: 1; }
+  75% { opacity: 0.9; }
+  100% { transform: translateY(-16px); opacity: 0; }
+}
+@keyframes arrowFall {
+  0% { transform: translateY(-14px); opacity: 0; }
+  35% { opacity: 1; }
+  75% { opacity: 0.9; }
+  100% { transform: translateY(16px); opacity: 0; }
+}
+@keyframes confettiBurst {
+  0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-220px) scale(1.15) rotate(260deg); opacity: 0; }
+}
+@keyframes rankPopIn {
+  0% { transform: scale(0.65); opacity: 0; filter: blur(6px); }
+  65% { transform: scale(1.08); opacity: 1; filter: blur(0); }
+  100% { transform: scale(1); opacity: 1; filter: blur(0); }
+}
+@keyframes demoteShake {
+  0% { transform: translateY(-16px); opacity: 0; }
+  30% { transform: translateY(0) translateX(-7px); opacity: 1; }
+  45% { transform: translateX(7px); }
+  60% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes darkPulse {
+  0%, 100% { box-shadow: inset 0 0 90px rgba(225, 29, 72, 0.24); }
+  50% { box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.92); }
+}
+.ceremony {
+  position: fixed; inset: 0; z-index: 70; display: none; place-items: center;
+  text-align: center; padding: 24px; overflow-y: auto; overflow-x: hidden;
+  background: radial-gradient(circle, color-mix(in srgb, var(--deep), #05070d 25%), rgba(4, 6, 12, 0.97) 72%);
+}
+.ceremony.show { display: grid; animation: fadeSlide 0.3s var(--ease); }
+.ceremony.promote {
+  background:
+    radial-gradient(520px 360px at 50% 28%, color-mix(in srgb, var(--c-accent, var(--accent)), transparent 62%), transparent 72%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--deep), #060912 35%), rgba(4, 7, 15, 0.97) 78%);
+}
+.ceremony.demote {
+  background:
+    radial-gradient(460px 320px at 50% 34%, rgba(225, 29, 72, 0.24), transparent 72%),
+    linear-gradient(180deg, rgba(8, 3, 6, 0.98), rgba(3, 4, 8, 0.99));
+  animation: darkPulse 2.6s ease-in-out infinite;
+}
+:root[data-theme="light"] .ceremony.promote {
+  background:
+    radial-gradient(520px 360px at 50% 28%, color-mix(in srgb, var(--c-accent, var(--accent)), transparent 74%), transparent 72%),
+    rgba(241, 245, 249, 0.97);
+}
+:root[data-theme="light"] .ceremony.demote {
+  background:
+    radial-gradient(460px 320px at 50% 34%, rgba(225, 29, 72, 0.3), transparent 72%),
+    linear-gradient(180deg, rgba(15, 6, 10, 0.97), rgba(6, 7, 12, 0.99));
+  color: #f8fafc;
+}
+:root[data-theme="light"] .ceremony.demote p { color: #cbd5e1; }
+.ceremony-inner { position: relative; z-index: 2; max-width: 420px; width: 100%; }
+.ceremony-kicker {
+  font-size: 11px; letter-spacing: 0.18em; font-weight: 800; color: var(--accent);
+}
+.ceremony-delta {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+  padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06);
+  color: var(--text-2);
+}
+:root[data-theme="light"] .ceremony.promote .ceremony-delta {
+  border-color: rgba(15,23,42,0.14); background: rgba(15,23,42,0.06); color: #334155;
+}
+.ceremony.demote .ceremony-delta {
+  border-color: rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.14); color: #fda4af;
+}
+.ceremony-arrows {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0; margin: 10px auto 4px; height: 64px;
+}
+.ceremony-arrow-svg {
+  width: 34px; height: 22px; display: block;
+  stroke: currentColor; stroke-width: 3.2; fill: none;
+  stroke-linecap: round; stroke-linejoin: round;
+  margin: -4px 0;
+}
+.ceremony.promote .ceremony-arrows { color: var(--c-glow, var(--glow)); }
+.ceremony.promote .ceremony-arrow-svg { animation: arrowRise 1.25s ease-out infinite; }
+.ceremony.promote .ceremony-arrow-svg:nth-child(1) { animation-delay: 0.34s; }
+.ceremony.promote .ceremony-arrow-svg:nth-child(2) { animation-delay: 0.17s; }
+.ceremony.promote .ceremony-arrow-svg:nth-child(3) { animation-delay: 0s; }
+.ceremony.demote .ceremony-arrows { color: #fb7185; }
+.ceremony.demote .ceremony-arrow-svg { animation: arrowFall 1.3s ease-in infinite; }
+.ceremony.demote .ceremony-arrow-svg:nth-child(1) { animation-delay: 0s; }
+.ceremony.demote .ceremony-arrow-svg:nth-child(2) { animation-delay: 0.18s; }
+.ceremony.demote .ceremony-arrow-svg:nth-child(3) { animation-delay: 0.36s; }
+.ceremony .big-rank {
+  font-size: clamp(76px, 20vw, 138px); font-weight: 950;
+  color: var(--c-accent, var(--accent));
+  text-shadow: 0 0 42px var(--c-glow, var(--glow)); line-height: 1;
+}
+.ceremony.show.promote .big-rank { animation: rankPopIn 0.55s var(--ease) both; }
+.ceremony.show.demote .big-rank {
+  color: #f43f5e; text-shadow: 0 0 36px rgba(244, 63, 94, 0.58);
+  animation: demoteShake 0.65s var(--ease) both;
+}
+.ceremony h2 { margin: 8px 0 6px; font-size: 22px; letter-spacing: 0.02em; }
+.ceremony p { color: var(--text-2); margin: 0 0 16px; font-size: 13.5px; line-height: 1.5; }
+.ceremony-assistant-card {
+  display: none; margin: 14px auto 18px; padding: 13px 14px; border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--c-accent, var(--accent)), transparent 38%);
+  background: rgba(10, 15, 26, 0.88);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 22px color-mix(in srgb, var(--c-accent, var(--accent)), transparent 82%);
+  align-items: center; gap: 13px; text-align: left;
+}
+:root[data-theme="light"] .ceremony-assistant-card {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+.ceremony-assistant-card.show { display: flex; animation: fadeSlide 0.4s 0.15s var(--ease) both; }
+.ceremony-assistant-media {
+  position: relative; width: 78px; height: 96px; border-radius: 13px; flex-shrink: 0;
+  display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--c-accent, var(--accent)), transparent 75%), rgba(8, 12, 20, 0.9));
+  border: 1px solid color-mix(in srgb, var(--c-accent, var(--accent)), transparent 50%);
+}
+.ceremony-assistant-art {
+  width: 100%; height: 100%; object-fit: contain; display: none; padding: 4px;
+}
+.ceremony-assistant-media.has-img .ceremony-assistant-art { display: block; }
+.ceremony-assistant-media.has-img .ceremony-assistant-fallback { display: none; }
+.ceremony-assistant-fallback {
+  font-size: 26px; font-weight: 900; color: var(--c-glow, var(--glow));
+  text-shadow: 0 0 14px color-mix(in srgb, var(--c-accent, var(--accent)), transparent 40%);
+}
+.ceremony-assistant-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-accent, var(--accent)); }
+.ceremony-assistant-name { font-size: 15.5px; font-weight: 850; margin-top: 2px; color: var(--text); }
+.ceremony-assistant-msg { font-size: 12.2px; color: var(--text-2); margin-top: 4px; line-height: 1.45; }
+.ceremony-sparks { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.spark {
+  position: absolute; bottom: 8%; width: 7px; height: 7px; border-radius: 2px;
+  animation: confettiBurst 1.9s ease-out infinite;
+}
 
 @media (max-width: 560px) {
   .kpi-grid, .dash-grid { grid-template-columns: 1fr; }
@@ -928,8 +1379,8 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
   .rank-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ach-grid { grid-template-columns: 1fr; }
   .date-chip { display: none; }
-  .dash-actions { grid-template-columns: 1fr 1fr 1fr; }
-  .dash-action { font-size: 11px; padding: 9px 6px; }
+  .dash-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .dash-action { font-size: 11px; padding: 9px 4px; gap: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -938,11 +1389,69 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
 </style>
 </head>
 <body>
+
+<!-- Slide-out Hamburger Navigation Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeNavDrawer()"></div>
+<aside class="nav-drawer" id="navDrawer" aria-label="App Menu" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-profile drawer-profile-card" onclick="drawerGo('system')" title="Open Profile &amp; Settings">
+      <div class="drawer-avatar" id="drawerAvatar">
+        <img id="drawerPhoto" alt="Profile">
+        <span id="drawerInitials">AK</span>
+      </div>
+      <div style="min-width:0">
+        <div class="drawer-name" id="drawerName">Hunter</div>
+        <div class="drawer-sub" id="drawerSub">F-Rank · Level 1</div>
+      </div>
+    </div>
+    <button class="icon-btn" onclick="closeNavDrawer()" aria-label="Close menu"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+  </div>
+
+  <div class="drawer-section-label">Appearance</div>
+  <div class="drawer-list">
+    <button type="button" class="drawer-item" onclick="toggleColorMode()">
+      <span class="drawer-item-left"><span class="drawer-item-icon" id="drawerThemeIcon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span>Color Mode</span></span>
+      <span class="theme-toggle-pill" id="drawerThemeLabel">Dark</span>
+    </button>
+  </div>
+
+  <div class="drawer-section-label">Navigation</div>
+  <div class="drawer-list">
+    <button type="button" class="drawer-item" onclick="drawerGo('home')"><span class="drawer-item-left"><span class="drawer-item-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span><span>Dashboard</span></span></button>
+    <button type="button" class="drawer-item" onclick="drawerGo('habits')"><span class="drawer-item-left"><span class="drawer-item-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2c2.5 3.2 5 5.6 5 9.5a5 5 0 1 1-10 0c0-2.2 1.1-4.3 2.5-6 .3 1.6 1.2 2.5 2.5 2.5-.6-2-.7-4 0-6z"/></svg></span><span>Habit Tracker</span></span></button>
+    <button type="button" class="drawer-item" onclick="drawerGo('quests')"><span class="drawer-item-left"><span class="drawer-item-icon"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span><span>Quest Board</span></span></button>
+    <button type="button" class="drawer-item" onclick="drawerGo('status','savings')"><span class="drawer-item-left"><span class="drawer-item-icon"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14" r="1"/></svg></span><span>2027 Dual Savings</span></span></button>
+    <button type="button" class="drawer-item" onclick="drawerGo('status','awards')"><span class="drawer-item-left"><span class="drawer-item-icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8.5 13l-1.5 8 5-2.5 5 2.5-1.5-8"/></svg></span><span>Sticker Trophy Book</span></span></button>
+    <button type="button" class="drawer-item" onclick="closeNavDrawer();toggleRecoveryDay()"><span class="drawer-item-left"><span class="drawer-item-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg></span><span>Toggle Recovery Mode</span></span></button>
+  </div>
+
+  <div style="margin-top:auto">
+    <div class="drawer-section-label" style="margin-bottom:6px">Account</div>
+    <button type="button" class="drawer-item" onclick="drawerGo('system')" style="border-color:var(--border);background:var(--surface-2)">
+      <span class="drawer-item-left">
+        <span class="drawer-item-icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span>
+        <span style="display:flex;flex-direction:column;gap:1px">
+          <span style="font-size:13.5px;font-weight:750">Profile &amp; Settings</span>
+          <small id="drawerAccountMeta" style="font-size:10.5px;color:var(--muted);font-weight:500">Hunter · F-Rank · Lv 1</small>
+        </span>
+      </span>
+      <span style="color:var(--muted);display:grid;place-items:center"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>
+    </button>
+    <div class="drawer-footer" style="margin-top:10px">
+      <span>SOLO SYSTEM</span>
+      <span id="drawerVersion">v4.13.0</span>
+    </div>
+  </div>
+</aside>
+
 <div class="app">
 
   <!-- Sticky Glass Top Bar -->
   <header class="topbar">
     <div class="brand">
+      <button class="icon-btn" id="menuBtn" onclick="toggleNavDrawer()" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
       <div class="rank-crest" id="topCrest">F</div>
       <div class="brand-text">
         <div class="brand-title">SOLO SYSTEM</div>
@@ -951,6 +1460,7 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
     </div>
     <div class="top-actions">
       <span class="date-chip" id="dateChip"></span>
+      <button class="icon-btn" id="themeModeBtn" onclick="toggleColorMode()" aria-label="Toggle dark or light mode" title="Toggle Dark / Light Mode"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
       <button class="icon-btn accent" id="assistantBtn" onclick="toggleAssistant()" aria-label="Toggle Assistant">
         <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>
       </button>
@@ -993,7 +1503,7 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
             <img id="heroPhoto" alt="Profile photo">
             <span class="photo-initials" id="avatar">AK</span>
           </button>
-          <span class="photo-cam-badge" aria-hidden="true">📷</span>
+          <span class="photo-cam-badge" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg></span>
         </div>
         <input id="profilePhotoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="handleProfilePhotoUpload(event)">
 
@@ -1004,7 +1514,7 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
         </div>
 
         <div class="hero-live-age" id="heroLiveAgeWrap">
-          <span>🎂</span>
+          <svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
           <span id="heroLiveAge">Set DOB in System</span>
         </div>
 
@@ -1027,10 +1537,11 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
       </div>
     </div>
 
-    <div class="dash-actions">
-      <button class="dash-action" onclick="showScreen('habits')">🔥 Habits</button>
-      <button class="dash-action" onclick="openItem('daily')">＋ Objective</button>
-      <button class="dash-action" id="dashRecoveryBtn" onclick="toggleRecoveryDay()">🛡 Recovery</button>
+    <div class="dash-actions" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <button class="dash-action" onclick="showScreen('habits')"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2c2.5 3.2 5 5.6 5 9.5a5 5 0 1 1-10 0c0-2.2 1.1-4.3 2.5-6 .3 1.6 1.2 2.5 2.5 2.5-.6-2-.7-4 0-6z"/></svg> Habits</button>
+      <button class="dash-action" onclick="openItem('daily')"><svg class="ui-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Task</button>
+      <button class="dash-action" onclick="showScreen('status');setStatusTab('savings')"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14" r="1"/></svg> Savings</button>
+      <button class="dash-action" id="dashRecoveryBtn" onclick="toggleRecoveryDay()"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg> Rest</button>
     </div>
 
     <div class="kpi-grid">
@@ -1077,9 +1588,9 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
   <!-- 2. HABITS (FULL REDESIGN) -->
   <section class="screen" id="screen-habits">
     <div class="habit-summary">
-      <div class="h-stat"><small>Done Today</small><strong class="good" id="hDoneToday">0/0</strong></div>
-      <div class="h-stat"><small>Best Streak</small><strong class="accent" id="hBestStreak">0d</strong></div>
-      <div class="h-stat"><small>Ready Bonus</small><strong id="hReadyBonus">0 XP</strong></div>
+      <span>Today <b class="good" id="hDoneToday">0/0</b></span>
+      <span>Best <b class="accent" id="hBestStreak">0d</b></span>
+      <span>Bonus <b id="hReadyBonus">0 XP</b></span>
     </div>
 
     <div class="card-head" style="padding:0 2px">
@@ -1123,6 +1634,7 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
       <button class="seg-btn" data-stab="skills">Skill Tree</button>
       <button class="seg-btn" data-stab="calendar">Calendar</button>
       <button class="seg-btn" data-stab="awards">Awards</button>
+      <button class="seg-btn" data-stab="savings">Savings</button>
       <button class="seg-btn" data-stab="audit">XP Audit</button>
     </div>
 
@@ -1214,6 +1726,68 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
       </div>
     </div>
 
+    <div id="stab-savings" style="display:none">
+      <div class="sav-summary-grid">
+        <div class="sav-stat-card hero-sav">
+          <div class="sav-stat-label">Combined Saved</div>
+          <div class="sav-stat-val" id="savCombinedVal">₹0</div>
+          <div class="sav-track"><div class="sav-fill" id="savCombinedBar"></div></div>
+          <div class="sav-stat-sub"><span>Goal ₹1,05,795</span><strong id="savCombinedPct">0%</strong></div>
+        </div>
+        <div class="sav-stat-card">
+          <div class="sav-stat-label">Remaining</div>
+          <div class="sav-stat-val" id="savRemainingVal">₹1,05,795</div>
+          <div class="sav-stat-sub"><span id="savRemainingMeta">365d · 12 paydays</span></div>
+        </div>
+        <div class="sav-stat-card">
+          <div class="sav-stat-label">365-Day ₹1 Extra</div>
+          <div class="sav-stat-val" id="savDailyVal">₹0</div>
+          <div class="sav-track"><div class="sav-fill" id="savDailyBar"></div></div>
+          <div class="sav-stat-sub"><span id="savDailyMeta">0 / 365d</span><span>₹66,795</span></div>
+        </div>
+        <div class="sav-stat-card">
+          <div class="sav-stat-label">Reverse Payday</div>
+          <div class="sav-stat-val" id="savPaydayVal">₹0</div>
+          <div class="sav-track"><div class="sav-fill" id="savPaydayBar"></div></div>
+          <div class="sav-stat-sub"><span id="savPaydayMeta">0 / 12 mo</span><span>₹39,000</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head" style="margin-bottom:10px">
+          <div><h2>2027 Dual Savings</h2><small>Synced to Finance &amp; local backup</small></div>
+          <button class="btn btn-sm btn-danger" onclick="resetSavingsTracker()">Reset</button>
+        </div>
+        <div class="seg-bar" id="savViewTabs" style="margin-bottom:8px">
+          <button class="seg-btn active" data-savview="both">Both</button>
+          <button class="seg-btn" data-savview="daily">365-Day</button>
+          <button class="seg-btn" data-savview="payday">Payday</button>
+        </div>
+        <div class="seg-bar" id="savFilterTabs" style="margin-bottom:12px">
+          <button class="seg-btn active" data-savfilter="all">All</button>
+          <button class="seg-btn" data-savfilter="unticked">Unticked</button>
+          <button class="seg-btn" data-savfilter="ticked">Ticked</button>
+          <button class="seg-btn" data-savfilter="high">₹300+</button>
+        </div>
+
+        <div id="savPaydaySection" style="margin-bottom:14px">
+          <div class="card-head" style="margin-bottom:8px">
+            <h3 style="font-size:13.5px">Monthly Payday</h3>
+            <small>₹6,000 → ₹500</small>
+          </div>
+          <div class="sav-payday-grid" id="savPaydayGrid"></div>
+        </div>
+
+        <div id="savDailySection">
+          <div class="card-head" style="margin-bottom:8px">
+            <h3 style="font-size:13.5px">365-Day Grid (2027)</h3>
+            <small>Tap any day</small>
+          </div>
+          <div id="savMonthsWrap"></div>
+        </div>
+      </div>
+    </div>
+
     <div id="stab-audit" style="display:none">
       <div class="card">
         <div class="card-head">
@@ -1252,8 +1826,16 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
         <div class="field full"><label>Rank Theme Override</label><select id="themeOverride"><option value="auto">Automatic by rank</option><option value="F">F · Ice Blue</option><option value="E">E · Cobalt</option><option value="D">D · Violet</option><option value="C">C · Gold</option><option value="B">B · Crimson</option><option value="A">A · Emerald</option><option value="S">S · Platinum</option><option value="S+">S+ · Ash Silver</option><option value="S++">S++ · Monarch Purple</option></select></div>
       </div>
       <div class="setting-row" style="margin-top:8px">
+        <div><strong>Appearance</strong><small>Switch between eye-friendly Dark &amp; Light mode</small></div>
+        <button class="btn btn-sm" id="sysThemeModeBtn" onclick="toggleColorMode()"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark</button>
+      </div>
+      <div class="setting-row">
         <div><strong>Recovery Mode</strong><small>Pause streaks &amp; penalties for today</small></div>
         <button class="btn btn-sm" id="recoveryToggle" onclick="toggleRecoveryDay()">Activate</button>
+      </div>
+      <div class="setting-row">
+        <div><strong>Pre-Reset Reminder</strong><small id="reminderStatus">Quiet nudge 2 hrs before reset hour</small></div>
+        <button class="btn btn-sm" id="reminderToggle" onclick="toggleReminderSetting()">Off</button>
       </div>
     </div>
 
@@ -1290,10 +1872,23 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
         <input id="importFile" type="file" accept=".json,.txt,application/json,text/plain" hidden onchange="importJSON(event)">
         <button class="btn btn-danger btn-sm" onclick="resetAll()">Reset All</button>
       </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+        <div class="card-head" style="margin-bottom:6px">
+          <div><h3 style="font-size:13px">Rolling Snapshots</h3><small>Auto-saved locally before imports &amp; resets</small></div>
+          <button class="btn btn-sm" onclick="takeManualSnapshot()">+ Snapshot</button>
+        </div>
+        <div class="snapshot-list" id="snapshotList"><small style="color:var(--muted)">No snapshots yet.</small></div>
+      </div>
     </div>
 
     <div class="card">
-      <div class="card-head" style="margin-bottom:8px"><div><h3>Rank &amp; XP Reference</h3></div></div>
+      <div class="card-head" style="margin-bottom:8px">
+        <div><h3>Rank &amp; XP Reference</h3></div>
+        <div class="row" style="gap:6px">
+          <button type="button" class="btn btn-sm" onclick="previewCeremony('promote')">Preview Up</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="previewCeremony('demote')">Preview Down</button>
+        </div>
+      </div>
       <div class="table-wrap">
         <table class="ref-table">
           <thead><tr><th>Rank</th><th>Levels</th><th>Entry XP</th><th>Daily Cap</th></tr></thead>
@@ -1373,14 +1968,45 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
   </div>
 </div>
 
-<!-- Rank-Up Ceremony -->
-<div class="ceremony" id="ceremony">
-  <div>
-    <div style="font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800">SYSTEM ANNOUNCEMENT</div>
+<!-- Rank Promote / Demote Ceremony -->
+<div class="ceremony promote" id="ceremony" role="dialog" aria-modal="true" aria-labelledby="ceremonyTitle">
+  <div class="ceremony-sparks" id="ceremonySparks" aria-hidden="true"></div>
+  <div class="ceremony-inner">
+    <div class="ceremony-kicker" id="ceremonyKicker">SYSTEM ANNOUNCEMENT</div>
+    <div class="ceremony-delta" id="ceremonyDelta">F → E</div>
+    <div class="ceremony-arrows" id="ceremonyArrows" aria-hidden="true"></div>
     <div class="big-rank" id="ceremonyRank">E</div>
     <h2 id="ceremonyTitle">RANK UP</h2>
     <p id="ceremonyText">Your growth has been recognized.</p>
-    <button class="btn btn-primary" onclick="closeCeremony()">Continue</button>
+    <div class="ceremony-assistant-card" id="ceremonyAssistantCard">
+      <div class="ceremony-assistant-media" id="ceremonyAssistantMedia">
+        <img id="ceremonyAssistantImg" class="ceremony-assistant-art" alt="New rank assistant">
+        <span class="ceremony-assistant-fallback" id="ceremonyAssistantFallback">E</span>
+      </div>
+      <div style="min-width:0">
+        <div class="ceremony-assistant-tag">Meet Your New Assistant</div>
+        <div class="ceremony-assistant-name" id="ceremonyAssistantName">Seraphina</div>
+        <div class="ceremony-assistant-msg" id="ceremonyAssistantMsg">Ready to guide your next ascent.</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="ceremonyContinueBtn" onclick="closeCeremony()">Continue</button>
+  </div>
+</div>
+
+
+<!-- Import Diff Preview Modal -->
+<div class="modal" id="importDiffModal" onclick="if(event.target===this)closeImportDiff()">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="card-head">
+      <h2>Preview Backup Import</h2>
+      <button class="btn btn-sm" onclick="closeImportDiff()">✕</button>
+    </div>
+    <div id="importDiffBody"></div>
+    <div class="row" style="justify-content:flex-end;margin-top:12px">
+      <button type="button" class="btn" onclick="closeImportDiff()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="confirmPendingImport()">Restore Backup</button>
+    </div>
   </div>
 </div>
 
@@ -1494,7 +2120,7 @@ function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 function fresh(){
-  return {version:2,profile:{name:'Hunter',address:'Sir',dob:'',start:dateKey(),motto:'Discipline creates freedom.',assistant:'Seraphina',tone:'balanced',showAge:'yes',title:'Awakened',assistantArt:{}},settings:{penalty:'standard',resetHour:0,theme:'auto'},level:1,xp:0,totalXp:0,skillPoints:0,spentSP:0,skills:[],quests:[],history:[],completions:{},dailyXp:{},streak:0,lastStreakDay:'',missed:{},stats:{completed:0},flags:{backup:false},achievements:[],statPoints:{},milestoneClaims:{},recoveryDays:{},discipline:50,lastRespec:'',createdAt:Date.now()};
+  return {version:2,profile:{name:'Hunter',address:'Sir',dob:'',start:dateKey(),motto:'Discipline creates freedom.',assistant:'Seraphina',tone:'balanced',showAge:'yes',title:'Awakened',assistantArt:{}},settings:{penalty:'standard',resetHour:0,theme:'auto',colorMode:'dark',reminder:false},level:1,xp:0,totalXp:0,skillPoints:0,spentSP:0,skills:[],quests:[],history:[],completions:{},dailyXp:{},streak:0,lastStreakDay:'',missed:{},stats:{completed:0},flags:{backup:false},achievements:[],statPoints:{},milestoneClaims:{},recoveryDays:{},savings:{daily:{},payday:{}},discipline:50,lastRespec:'',_lastRank:'F',createdAt:Date.now()};
 }
 function normalize(x){
   let n=fresh(); Object.assign(n,x);
@@ -1515,9 +2141,11 @@ function normalize(x){
   for(let q of n.quests){if(q.stat==='Vitality')q.stat='Finance';}
   n.milestoneClaims=x.milestoneClaims&&typeof x.milestoneClaims==='object'?x.milestoneClaims:{};
   n.recoveryDays=x.recoveryDays&&typeof x.recoveryDays==='object'?x.recoveryDays:{};
+  n.savings=x.savings&&typeof x.savings==='object'?{daily:{...(x.savings.daily||{})},payday:{...(x.savings.payday||{})}}:{daily:{},payday:{}};
   n.level=Number.isFinite(+n.level)?Math.max(1,+n.level):1;
   n.xp=Math.max(0,+n.xp||0);
   n.totalXp=Math.max(0,+n.totalXp||0);
+  n._lastRank=(x&&typeof x._lastRank==='string'&&RANKS.some(r=>r.r===x._lastRank))?x._lastRank:rankFor(n.level).r;
   return n;
 }
 function load(){
@@ -1539,6 +2167,28 @@ function notify(t){
 function haptic(ms=10){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 
 function rankFor(l){return [...RANKS].reverse().find(r=>l>=r.min)||RANKS[0]}
+function rankIndex(r){return RANKS.findIndex(x=>x.r===r)}
+function rankEntryXp(r){
+  const rk = RANKS.find(x=>x.r===r);
+  return rk ? totalAtLevel(rk.min) : 0;
+}
+let _pendingRankReason = '', _pendingRankDelay = 0, _ceremonyTimer = null;
+function checkRankTransition(prevRank=state._lastRank, reason='', delayMs=0){
+  const curR = rankFor(state.level).r;
+  const oldR = (typeof prevRank==='string' && rankIndex(prevRank)>=0) ? prevRank : curR;
+  state._lastRank = curR;
+  if(curR === oldR) return false;
+  const isDemote = rankIndex(curR) < rankIndex(oldR);
+  // Guard: demotion only fires when totalXp is strictly below the previous rank's required entry XP
+  if(isDemote && state.totalXp >= rankEntryXp(oldR)) return false;
+  clearTimeout(_ceremonyTimer);
+  if(delayMs > 0){
+    _ceremonyTimer = setTimeout(()=>showCeremony(curR, isDemote?'demote':'promote', oldR, false, reason), delayMs);
+  } else {
+    showCeremony(curR, isDemote?'demote':'promote', oldR, false, reason);
+  }
+  return true;
+}
 function totalAtLevel(l){
   l=Math.max(1,Math.floor(l));
   if(l>=201)return 150000+(l-201)*1000;
@@ -1643,17 +2293,16 @@ function claimMilestone(qid,m){
   state.milestoneClaims[qid][start] ||= [];
   let cycle=claimedMilestones(qid,day);
   if(cycle.includes(m))return;
-  let prevRank=rankFor(state.level).r;
+  let prevRank=state._lastRank||rankFor(state.level).r;
   let bonus=MILESTONE_BONUS[m];
   state.totalXp=Math.max(0,Number(state.totalXp)||0)+bonus;
-  cycle.push(m); syncProgression();
+  cycle.push(m); _pendingRankReason='milestone'; syncProgression();
   log('milestone',`${q.title}: claimed ${m}-day streak reward`,bonus);
   if(m===7)state.flags.milestone7=true;
   if(m===30)state.flags.milestone30=true;
   if(m===365)state.flags.milestone365=true;
   maybeAchievements(); save(); render(); haptic(18);
-  if(rankFor(state.level).r!==prevRank)showCeremony(rankFor(state.level).r);
-  else notify(`+${bonus} bonus XP (${m}d streak)`);
+  if(rankFor(state.level).r===prevRank) notify(`+${bonus} bonus XP (${m}d streak)`);
 }
 
 function awardXP(base){
@@ -1663,7 +2312,7 @@ function awardXP(base){
   if(amt>0){state.dailyXp[day]=used+amt;state.totalXp=Math.max(0,Number(state.totalXp)||0)+amt;syncProgression()}
   return amt;
 }
-function deductXP(amount,preferredDay){
+function deductXP(amount,preferredDay,silent=false){
   const ded=Math.max(0,Math.round(Number(amount)||0)); if(!ded)return 0;
   const before=Math.max(0,Number(state.totalXp)||0), after=Math.max(0,before-ded), actual=before-after;
   state.totalXp=after;
@@ -1672,6 +2321,7 @@ function deductXP(amount,preferredDay){
   if(preferredDay&&keys.includes(preferredDay)){keys.splice(keys.indexOf(preferredDay),1);keys.unshift(preferredDay)}
   for(const k of keys){if(excess<=0)break;const v=Math.max(0,Number(state.dailyXp[k])||0),cut=Math.min(v,excess);state.dailyXp[k]=v-cut;excess-=cut;if(state.dailyXp[k]<=0)delete state.dailyXp[k]}
   setLevelFromTotal();
+  if(!silent && actual>0){ _pendingRankReason='deduct'; save(); render(); }
   return actual;
 }
 function maybeAchievements(){
@@ -1688,7 +2338,7 @@ function toggleComplete(id){
   let tStatus=questTimelineStatus(q,day);
   if(tStatus==='upcoming'){notify(`Starts on ${displayDate(q.startDate)} — cannot log yet`);haptic(20);return}
   if(tStatus==='ended'){notify(`Ended on ${displayDate(q.endDate)} — timeline closed`);haptic(20);return}
-  let prevRank=rankFor(state.level).r;
+  let prevRank=state._lastRank||rankFor(state.level).r;
   state.completions[day] ||= {};
   if(!isDone){
     let reward=Number(q.customXp)||XP[q.difficulty]||25;
@@ -1699,9 +2349,9 @@ function toggleComplete(id){
     state.lastStreakDay=day;
     log('complete',`Completed: ${q.title}`,amt);
     state.history[0].questId=id;
+    _pendingRankReason='earn';
     recomputeStreak(); maybeAchievements(); syncProgression(); save(); render(); haptic(12);
-    if(rankFor(state.level).r!==prevRank)showCeremony(rankFor(state.level).r);
-    else notify(state.recoveryDays[day]?'Logged (Recovery Mode)':`+${amt} XP · ${q.title}`);
+    if(rankFor(state.level).r===prevRank) notify(state.recoveryDays[day]?'Logged (Recovery Mode)':`+${amt} XP · ${q.title}`);
   } else {
     let rec=state.completions[day][id]; if(!rec)return;
     let rev=Math.max(0,Number(rec.xp)||0);
@@ -1712,8 +2362,9 @@ function toggleComplete(id){
     state.stats.completed=Math.max(0,state.stats.completed-1);
     state.statPoints[q.stat]=Math.max(0,(Number(state.statPoints[q.stat])||0)-Number(rec.statWeight||statWeight(q)));
     log('reversal',`Completion reversed: ${q.title}`,-rev);
+    _pendingRankReason='undo';
     syncProgression(); recomputeStreak(); save(); render(); haptic(8);
-    notify('Undone · XP restored to cap');
+    if(rankFor(state.level).r===prevRank) notify('Undone · XP restored to cap');
   }
 }
 
@@ -1739,6 +2390,18 @@ function applyTheme(){
   document.documentElement.style.setProperty('--accent',r.color);
   document.documentElement.style.setProperty('--glow',r.glow);
   document.documentElement.style.setProperty('--deep',r.deep);
+  let mode = (state.settings && state.settings.colorMode === 'light') ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', mode);
+  let tb = document.getElementById('themeModeBtn');
+  if (tb) tb.innerHTML = mode === 'light' ? '<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>' : '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  let sb = document.getElementById('sysThemeModeBtn');
+  if (sb) sb.innerHTML = mode === 'light' ? '<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> Light' : '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark';
+  let di = document.getElementById('drawerThemeIcon');
+  if (di) di.innerHTML = mode === 'light' ? '<svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>' : '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  let dl = document.getElementById('drawerThemeLabel');
+  if (dl) dl.textContent = mode === 'light' ? 'Light' : 'Dark';
+  let metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', mode === 'light' ? '#eef2f7' : '#06080d');
   let tSel=document.getElementById('themeOverride'); if(tSel)tSel.value=state.settings.theme;
   let rb=document.getElementById('recoveryToggle');
   if(rb){let on=!!state.recoveryDays[todayKey()];rb.textContent=on?'End Recovery':'Activate';rb.className=on?'btn btn-primary btn-sm':'btn btn-sm'}
@@ -1774,7 +2437,7 @@ function renderHome(){
   if(recBadge)recBadge.style.display=isRec?'inline-flex':'none';
   if(recBtn){
     recBtn.classList.toggle('recovery-on',isRec);
-    recBtn.textContent=isRec?'🛡 On Recovery':'🛡 Recovery';
+    recBtn.innerHTML=isRec?'<svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg> Active':'<svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg> Rest';
   }
 
   document.getElementById('topCrest').textContent=r.r;
@@ -1875,8 +2538,6 @@ function renderHabits(){
     let isDone=questDone(q,day), streak=questStreak(q.id), xp=Number(q.customXp)||XP[q.difficulty]||25;
     let claimed=claimedMilestones(q.id), claimable=claimableFor(q.id);
     let nextM=MILESTONE_DAYS.find(d=>d>streak)||365;
-    let prevM=[0,...MILESTONE_DAYS].filter(d=>d<=streak).pop()||0;
-    let segPct=streak>=365?100:Math.min(100,Math.round(((streak-prevM)/(nextM-prevM))*100));
     let drawerOpen=openDrawers.has(q.id);
 
     let stripHtml=last7.map(w=>{
@@ -1884,60 +2545,49 @@ function renderHabits(){
       return `<div class="w-day ${w.isToday?'is-today':''}"><small>${w.dow}</small><div class="w-dot ${cls}">${cls==='done'?'✓':w.num}</div></div>`;
     }).join('');
 
-    let claimHtml=claimable.length
-      ? `<button class="claim-btn" onclick="claimMilestone('${q.id}',${claimable[0]})">★ Claim +${MILESTONE_BONUS[claimable[0]]} XP (${claimable[0]}d)</button>`
-      : `<button class="btn btn-sm" onclick="toggleDrawer('${q.id}')">${drawerOpen?'Hide':'Milestones'}</button>`;
-
     let ladderHtml=MILESTONE_DAYS.map(d=>{
       let isClaimed=claimed.includes(d), isReady=streak>=d&&!isClaimed;
       return `<button type="button" class="m-chip ${isClaimed?'claimed':isReady?'claimable':''}" ${isReady?`onclick="claimMilestone('${q.id}',${d})"`: 'disabled'}><span>${d}d</span><strong>${isClaimed?'✓':'+'+MILESTONE_BONUS[d]}</strong></button>`;
     }).join('');
 
     let tStatus=questTimelineStatus(q,day);
-    let winBadge=tStatus==='upcoming'?`<span class="status-pill upcoming">⏳ Upcoming</span>`:tStatus==='ended'?`<span class="status-pill ended">✓ Ended</span>`:'';
+    let winBadge=tStatus==='upcoming'?`<span class="status-pill upcoming">Upcoming</span>`:tStatus==='ended'?`<span class="status-pill ended">Ended</span>`:'';
     let ringBtn=tStatus==='active'
       ? `<button class="check-ring ${isDone?'checked':''}" onclick="toggleComplete('${q.id}')" aria-label="Check in ${esc(q.title)}">${CHECK_SVG}</button>`
-      : `<button class="check-ring locked-ring" onclick="toggleComplete('${q.id}')" aria-label="${tStatus}">🔒</button>`;
-    return `<article class="habit-card ${isDone?'done':''} ${tStatus!=='active'?'inactive-window':''}">
+      : `<button class="check-ring locked-ring" onclick="toggleComplete('${q.id}')" aria-label="${tStatus}"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg></button>`;
+    let winLabel=questWindowLabel(q);
+    let claimBtn=claimable.length?`<button class="claim-btn" onclick="claimMilestone('${q.id}',${claimable[0]})">+${MILESTONE_BONUS[claimable[0]]} · ${claimable[0]}d</button>`:'';
+
+    return `<div class="habit-card ${isDone?'done':''} ${tStatus!=='active'?'inactive-window':''}">
       <div class="habit-top">
         <div class="habit-info">
           <div class="habit-title-row">
             <span class="habit-title">${esc(q.title)}</span>
-            <span class="streak-badge ${streak?'':'zero'}">🔥 ${streak}d</span>${winBadge}
+            <span class="habit-streak-txt ${streak?'':'zero'}">${streak}d</span>
+            ${winBadge}
           </div>
           <div class="habit-meta">
-            <span>${esc(q.stat)}</span>
-            <span>·</span>
-            <span class="xp-tag">+${xp} XP</span>
-            ${q.schedule?`<span>· ${esc(q.schedule)}</span>`:''}${questWindowLabel(q)?`<span>· 📅 ${esc(questWindowLabel(q))}</span>`:''}
+            <span>${esc(q.stat)}</span> · <span class="xp-tag">+${xp} XP</span> · <span>Next ${nextM}d</span>${winLabel?` · ${esc(winLabel)}`:''}
           </div>
         </div>
         ${ringBtn}
       </div>
-
-      <div class="week-strip">${stripHtml}</div>
-
-      <div class="habit-progress">
-        <div class="hp-head">
-          <span>Next milestone: ${nextM}d (+${MILESTONE_BONUS[nextM]} XP)</span>
-          <span>${streak} / ${nextM}d</span>
+      <div class="habit-sub-actions">
+        <div class="row" style="gap:10px">
+          ${claimBtn}
+          <button type="button" class="habit-link-btn" onclick="toggleDrawer('${q.id}')">${drawerOpen?'Hide':'7d & Ladder'}</button>
         </div>
-        <div class="hp-track"><span style="width:${segPct}%"></span></div>
-      </div>
-
-      <div class="habit-foot">
-        <div class="row">${claimHtml}${claimable.length?`<button class="btn btn-sm" onclick="toggleDrawer('${q.id}')">Ladder</button>`:''}</div>
-        <div class="row">
-          <button class="btn btn-sm" onclick="editItem('${q.id}')">Edit</button>
-          <button class="btn btn-sm" onclick="archiveItem('${q.id}')">Archive</button>
+        <div class="row" style="gap:10px">
+          <button type="button" class="habit-link-btn" onclick="editItem('${q.id}')">Edit</button>
+          <button type="button" class="habit-link-btn" onclick="archiveItem('${q.id}')">Archive</button>
         </div>
       </div>
-
-      <div class="milestone-drawer ${drawerOpen?'open':''}">
+      <div class="habit-drawer ${drawerOpen?'open':''}">
+        <div class="week-strip">${stripHtml}</div>
         <div class="m-grid">${ladderHtml}</div>
       </div>
-    </article>`;
-  }).join('') : `<div class="empty">No active habits yet. Tap <b>+ New Habit</b> to start a streak.</div>`;
+    </div>`;
+  }).join('') : `<div class="empty">No habits yet.</div>`;
 
   let archCard=document.getElementById('archivedHabitsCard');
   if(archived.length){
@@ -1989,7 +2639,7 @@ function renderStatus(){
   let spokes=vals.map((_,i)=>`<line x1="${cx}" y1="${cy}" x2="${pt(i,R)}" stroke="rgba(255,255,255,.12)"/>`).join('');
   let poly=`<polygon points="${vals.map((v,i)=>pt(i,R*v/100)).join(' ')}" fill="var(--accent)" fill-opacity=".22" stroke="var(--accent)" stroke-width="2.2"/>`;
   let dots=vals.map((v,i)=>`<circle cx="${cx+R*v/100*Math.sin(i*Math.PI/3)}" cy="${cy-R*v/100*Math.cos(i*Math.PI/3)}" r="4" fill="var(--glow)"/>`).join('');
-  let labels=STATS.map((n,i)=>`<text x="${cx+123*Math.sin(i*Math.PI/3)}" y="${cy-123*Math.cos(i*Math.PI/3)}" fill="#9aa8bf" font-size="9.5" font-weight="700" text-anchor="middle">${n.toUpperCase()}</text><text x="${cx+103*Math.sin(i*Math.PI/3)}" y="${cy-103*Math.cos(i*Math.PI/3)+13}" fill="var(--accent)" font-size="11" font-weight="800" text-anchor="middle">${vals[i]}</text>`).join('');
+  let labels=STATS.map((n,i)=>`<text x="${cx+123*Math.sin(i*Math.PI/3)}" y="${cy-123*Math.cos(i*Math.PI/3)}" fill="var(--text-2)" font-size="9.5" font-weight="700" text-anchor="middle">${n.toUpperCase()}</text><text x="${cx+103*Math.sin(i*Math.PI/3)}" y="${cy-103*Math.cos(i*Math.PI/3)+13}" fill="var(--accent)" font-size="11" font-weight="800" text-anchor="middle">${vals[i]}</text>`).join('');
   document.getElementById('radar').innerHTML=rings+spokes+poly+dots+labels;
   document.getElementById('statBars').innerHTML=STATS.map((n,i)=>`<div class="stat-row"><span>${n}</span><div class="stat-track"><span style="width:${vals[i]}%"></span></div><b>${vals[i]}</b></div>`).join('');
   document.getElementById('statLevelPill').textContent=`Lv ${state.level}`;
@@ -2282,15 +2932,81 @@ function renderSystem(){
 
 function render(){
   updateGraceBanner();
+  checkPreResetReminder();
   applyTheme();
   renderHome();
   renderHabits();
   renderQuests();
   renderStatus();
   renderSystem();
+  syncDrawerProfile();
+  updateReminderUI();
+  renderSnapshots();
+  if(statusTab==='savings')renderSavings();
   setAssistantImage(rankFor(state.level).r);
   assistantBrief(false);
+  checkRankTransition(state._lastRank, _pendingRankReason, _pendingRankDelay);
+  _pendingRankReason = '';
+  _pendingRankDelay = 0;
   save();
+}
+
+
+/* ---------- DARK / LIGHT MODE & HAMBURGER DRAWER ---------- */
+function toggleColorMode(){
+  if(!state.settings) state.settings = {};
+  state.settings.colorMode = (state.settings.colorMode === 'light') ? 'dark' : 'light';
+  applyTheme();
+  save();
+  notify(state.settings.colorMode === 'light' ? 'Light mode enabled' : 'Dark mode enabled');
+}
+function toggleNavDrawer(){
+  const d = document.getElementById('navDrawer');
+  const b = document.getElementById('drawerBackdrop');
+  if(!d || !b) return;
+  const open = !d.classList.contains('open');
+  d.classList.toggle('open', open);
+  b.classList.toggle('open', open);
+  d.setAttribute('aria-hidden', String(!open));
+  if(open) syncDrawerProfile();
+}
+function closeNavDrawer(){
+  const d = document.getElementById('navDrawer');
+  const b = document.getElementById('drawerBackdrop');
+  if(d){ d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }
+  if(b) b.classList.remove('open');
+}
+function drawerGo(screen, stab){
+  closeNavDrawer();
+  showScreen(screen);
+  if(stab) setStatusTab(stab);
+}
+function syncDrawerProfile(){
+  const r = rankFor(state.level);
+  const name = state.profile.name || 'Hunter';
+  const initials = name.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+  const dn = document.getElementById('drawerName');
+  const ds = document.getElementById('drawerSub');
+  const di = document.getElementById('drawerInitials');
+  const da = document.getElementById('drawerAvatar');
+  const dp = document.getElementById('drawerPhoto');
+  if(dn) dn.textContent = name;
+  if(ds) ds.textContent = `${r.r}-Rank · Level ${state.level}`;
+  const dam = document.getElementById('drawerAccountMeta');
+  if(dam){
+    const age = (state.profile.showAge !== 'no' && state.profile.dob) ? ` · ${ageText()}` : '';
+    dam.textContent = `${r.r}-Rank · Lv ${state.level} · ${Number(state.totalXp||0).toLocaleString()} XP${age}`;
+  }
+  if(di) di.textContent = initials;
+  if(da && dp){
+    if(profilePhotoCache){
+      dp.src = profilePhotoCache;
+      da.classList.add('has-photo');
+    } else {
+      dp.removeAttribute('src');
+      da.classList.remove('has-photo');
+    }
+  }
 }
 
 /* ---------- Navigation ---------- */
@@ -2303,10 +3019,11 @@ function showScreen(name){
 function setStatusTab(tab){
   statusTab=tab;
   document.querySelectorAll('#statusTabs .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.stab===tab));
-  ['attributes','skills','calendar','awards','audit'].forEach(t=>{
+  ['attributes','skills','calendar','awards','savings','audit'].forEach(t=>{
     document.getElementById('stab-'+t).style.display=t===tab?'block':'none';
   });
   if(tab==='skills')requestAnimationFrame(()=>{drawSkillTreeWires();treeResetView();});
+  if(tab==='savings')renderSavings();
 }
 document.getElementById('dock').addEventListener('click',e=>{let b=e.target.closest('[data-screen]');if(b)showScreen(b.dataset.screen)});
 document.getElementById('questFilters').addEventListener('click',e=>{
@@ -2392,15 +3109,135 @@ function toggleRecoveryDay(){
   else{if(!confirm('Activate recovery mode for today? Streaks pause and no quest XP is awarded.'))return;state.recoveryDays[day]=true;log('recovery','Recovery mode activated for '+day);notify('Recovery mode active')}
   recomputeStreak(); save(); render();
 }
-function showCeremony(r){
-  let rk=RANKS.find(x=>x.r===r);
-  document.getElementById('ceremonyRank').textContent=r;
-  document.getElementById('ceremonyRank').style.color=rk.color;
-  document.getElementById('ceremonyTitle').textContent=`${rk.name.toUpperCase()} AWAKENED`;
-  document.getElementById('ceremonyText').textContent=`${state.profile.name}, you have reached ${r}-Rank.`;
-  document.getElementById('ceremony').classList.add('show');
+function buildVerticalChevrons(direction){
+  // Double/triple stacked chevron arrows modeled on 》》 pointing straight UP (promote) or DOWN (demote)
+  const pts = direction === 'demote' ? '6 7 17 17 28 7' : '6 17 17 7 28 17';
+  const svg = `<svg class="ceremony-arrow-svg" viewBox="0 0 34 22"><polyline points="${pts}"/></svg>`;
+  return svg + svg + svg;
+}
+function showCeremony(r, mode='promote', prevRank='', isPreview=false, reason=''){
+  const rk = RANKS.find(x=>x.r===r) || RANKS[0];
+  const el = document.getElementById('ceremony');
+  const isDemote = mode === 'demote';
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+  el.classList.remove('promote', 'demote', 'show');
+  // Force reflow so repeat promotions/demotions always replay animations cleanly
+  void el.offsetWidth;
+  el.classList.add(isDemote ? 'demote' : 'promote');
+
+  // Ensure crisp readable accent on light backgrounds for bright ranks like S / S+
+  const safeAccent = (!isDemote && isLight && (rk.r === 'S' || rk.r === 'S+')) ? '#334155' : rk.color;
+  const safeGlow = (!isDemote && isLight && (rk.r === 'S' || rk.r === 'S+')) ? '#64748b' : rk.glow;
+  el.style.setProperty('--c-accent', isDemote ? '#f43f5e' : safeAccent);
+  el.style.setProperty('--c-glow', isDemote ? '#fb7185' : safeGlow);
+
+  const kicker = document.getElementById('ceremonyKicker');
+  kicker.textContent = (isPreview ? 'PREVIEW · ' : '') + (isDemote ? (reason==='penalty' ? 'PENALTY WARNING · RANK DROP' : 'RANK DROP · DEMOTION') : 'SYSTEM ANNOUNCEMENT · PROMOTION');
+  kicker.style.color = isDemote ? '#fb7185' : safeAccent;
+
+  const deltaEl = document.getElementById('ceremonyDelta');
+  const fromLabel = prevRank ? `${prevRank}-Rank` : (isDemote ? 'Previous Rank' : 'Previous Rank');
+  deltaEl.textContent = prevRank ? `${prevRank} → ${r}` : `${r}-Rank`;
+
+  document.getElementById('ceremonyArrows').innerHTML = buildVerticalChevrons(isDemote ? 'demote' : 'promote');
+
+  const bigRank = document.getElementById('ceremonyRank');
+  bigRank.textContent = r;
+  bigRank.style.color = isDemote ? '#f43f5e' : safeAccent;
+
+  document.getElementById('ceremonyTitle').textContent = isDemote
+    ? `DEMOTED TO ${r}-RANK`
+    : `${rk.name.toUpperCase()} AWAKENED`;
+
+  const pName = state.profile.name || 'Hunter';
+  const reqXp = prevRank ? rankEntryXp(prevRank) : 0;
+  const curXp = Math.max(0, Math.round(Number(state.totalXp)||0));
+  let demoteMsg;
+  if(isPreview){
+    demoteMsg = `${pName}, whenever your XP drops below the ${reqXp.toLocaleString()} XP required for ${fromLabel}, this demotion alert triggers automatically.`;
+  } else if(reason === 'penalty'){
+    demoteMsg = `${pName}, 2× missed penalties dropped your XP to ${curXp.toLocaleString()} XP — below the ${reqXp.toLocaleString()} XP required for ${fromLabel}. Reclaim your streak to rise again.`;
+  } else if(reason === 'undo'){
+    demoteMsg = `${pName}, undoing that objective dropped your XP to ${curXp.toLocaleString()} XP — below the ${reqXp.toLocaleString()} XP required for ${fromLabel}.`;
+  } else if(reason === 'restore'){
+    demoteMsg = `${pName}, your restored XP (${curXp.toLocaleString()} XP) is below the ${reqXp.toLocaleString()} XP required for ${fromLabel}.`;
+  } else {
+    demoteMsg = `${pName}, your XP dropped to ${curXp.toLocaleString()} XP — below the ${reqXp.toLocaleString()} XP required for ${fromLabel}. Rebuild your XP to rise again.`;
+  }
+  document.getElementById('ceremonyText').textContent = isDemote
+    ? demoteMsg
+    : `${pName}, you have been promoted${prevRank ? ` from ${prevRank}-Rank` : ''} to ${r}-Rank!`;
+
+  const sparksEl = document.getElementById('ceremonySparks');
+  if(!isDemote){
+    const cols = [rk.color, rk.glow, '#34d399', '#fbbf24', '#ffffff'];
+    sparksEl.innerHTML = Array.from({length:22}, (_,i)=>{
+      const left = (4 + (i * 4.35) % 92).toFixed(1);
+      const delay = ((i % 7) * 0.2).toFixed(2);
+      const dur = (1.55 + (i % 4) * 0.25).toFixed(2);
+      const col = cols[i % cols.length];
+      return `<span class="spark" style="left:${left}%;animation-delay:${delay}s;animation-duration:${dur}s;background:${col}"></span>`;
+    }).join('');
+  } else {
+    sparksEl.innerHTML = '';
+  }
+
+  const artCard = document.getElementById('ceremonyAssistantCard');
+  const artMedia = document.getElementById('ceremonyAssistantMedia');
+  const artImg = document.getElementById('ceremonyAssistantImg');
+  const artFallback = document.getElementById('ceremonyAssistantFallback');
+  if(!isDemote){
+    const aName = state.profile.assistant || 'Seraphina';
+    artFallback.textContent = r;
+    document.getElementById('ceremonyAssistantName').textContent = `${aName} · ${r}-Rank`;
+    const msgs = {
+      F: 'Welcome, Hunter. Your journey starts with today’s first check-in.',
+      E: 'Your foundation is set. Let us sharpen your daily tempo together.',
+      D: 'Momentum is building. Guard every streak and stay consistent.',
+      C: 'Elite standards unlocked. Discipline is now your strongest weapon.',
+      B: 'Crimson tier reached. Precision and recovery beat blind intensity.',
+      A: 'Mastery is in sight. Protect your focus windows relentlessly.',
+      S: 'National-level resonance achieved. Every habit compounds now.',
+      'S+': 'Monarch threshold crossed. Command your time with total clarity.',
+      'S++': 'Shadow Sovereign awakened. Absolute consistency achieved.'
+    };
+    document.getElementById('ceremonyAssistantMsg').textContent = msgs[r] || `Welcome to ${r}-Rank. I’m ready to guide your next climb.`;
+
+    const artSrc = assistantSrc(r);
+    artMedia.classList.remove('has-img');
+    artImg.onload = () => { artMedia.classList.add('has-img'); };
+    artImg.onerror = () => { artMedia.classList.remove('has-img'); };
+    if(artSrc){
+      artImg.src = artSrc;
+      if(artImg.complete && artImg.naturalWidth > 0) artMedia.classList.add('has-img');
+    } else {
+      artImg.removeAttribute('src');
+    }
+    artCard.classList.add('show');
+    if(!isPreview) setAssistantImage(r);
+  } else {
+    artCard.classList.remove('show');
+    artMedia.classList.remove('has-img');
+  }
+
+  const cBtn = document.getElementById('ceremonyContinueBtn');
+  if(cBtn) cBtn.textContent = isDemote ? 'Rebuild Momentum' : 'Continue';
+  el.classList.add('show');
 }
 function closeCeremony(){document.getElementById('ceremony').classList.remove('show')}
+function previewCeremony(mode){
+  const curIdx = RANKS.findIndex(x=>x.r===rankFor(state.level).r);
+  if(mode === 'demote'){
+    const prevR = curIdx > 0 ? RANKS[curIdx].r : 'E';
+    const nextR = curIdx > 0 ? RANKS[curIdx - 1].r : 'F';
+    showCeremony(nextR, 'demote', prevR, true);
+  } else {
+    const prevR = RANKS[curIdx].r;
+    const nextR = curIdx < RANKS.length - 1 ? RANKS[curIdx + 1].r : 'S++';
+    showCeremony(nextR, 'promote', prevR, true);
+  }
+}
 
 /* ---------- Assistant ---------- */
 function assistantBrief(show){
@@ -2409,7 +3246,7 @@ function assistantBrief(show){
   let addr=state.profile.address==='Use my name only'?'':`, ${state.profile.address||'Sir'}`;
   let hr=new Date().getHours(), greet=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   let text=`${greet}, ${name}${addr}. ${rem===0?'All objectives cleared today.':`${done}/${qs.length} done · ${rem} left.`} ${r.r}-Rank Lv ${state.level} · ${state.streak}d streak · ${Math.max(0,cap-used)} XP cap left.`;
-  document.getElementById('speechName').textContent=`${(state.profile.assistant||'Serana').toUpperCase()} · ASSISTANT`;
+  document.getElementById('speechName').textContent=`${(state.profile.assistant||'Seraphina').toUpperCase()} · ASSISTANT`;
   document.getElementById('speechText').textContent=text;
   if(show)notify('Briefing updated');
 }
@@ -2426,19 +3263,66 @@ function exportJSON(){
   a.href=url; a.download=`solo-system-backup-${dateKey()}.json`; a.click(); URL.revokeObjectURL(url);
   log('backup','Exported JSON backup'); save(); notify('Backup exported');
 }
+let pendingImportData = null;
 function importJSON(e){
-  let f=e.target.files[0]; if(!f)return;
-  let rd=new FileReader();
-  rd.onload=()=>{
+  const f = e && e.target && e.target.files && e.target.files[0];
+  if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
     try{
-      let raw=String(rd.result||'').replace(/^\uFEFF/,'').trim(); let x=JSON.parse(raw);
-      if(!x||typeof x!=='object'||(!Array.isArray(x.quests)&&!Array.isArray(x.habits)))throw Error('invalid');
-      if(!confirm('Replace current data with this backup?'))return;
-      state=normalize(x); log('backup','Imported backup'); save(); render(); notify('Backup restored');
-    }catch(err){notify('Invalid backup file')}
-    finally{e.target.value=''}
+      let raw = String(rd.result || '').replace(/^\uFEFF/, '').trim();
+      let x = JSON.parse(raw);
+      if(x && typeof x === 'object' && x.data && typeof x.data === 'object' && !Array.isArray(x.quests)) x = x.data;
+      if(!x || typeof x !== 'object') throw new Error('Not a JSON object');
+      const ok = Array.isArray(x.quests) || Array.isArray(x.habits) || x.profile || x.settings || x.completions;
+      if(!ok) throw new Error('Missing SOLO SYSTEM fields');
+      pendingImportData = { parsed: x, fileName: f.name || 'backup' };
+      openImportDiff(normalize(x), f.name || 'backup');
+    }catch(err){
+      notify('Import failed: ' + (err && err.message ? err.message : 'invalid file'));
+    }finally{
+      if(e && e.target) e.target.value = '';
+    }
   };
+  rd.onerror = () => { notify('Could not read file'); if(e && e.target) e.target.value = ''; };
   rd.readAsText(f);
+}
+function openImportDiff(next, fileName){
+  const curXp = Number(state.totalXp) || 0, newXp = Number(next.totalXp) || 0;
+  const xpDelta = newXp - curXp;
+  const curQ = (state.quests || []).length, newQ = (next.quests || []).length;
+  const curD = Object.keys(state.completions || {}).length, newD = Object.keys(next.completions || {}).length;
+  const savD = Object.keys(next.savings?.daily || {}).length, savP = Object.keys(next.savings?.payday || {}).length;
+  document.getElementById('importDiffBody').innerHTML = `
+    <p style="font-size:12px;color:var(--muted);margin:0 0 10px">File: <strong style="color:var(--text)">${esc(fileName)}</strong>. A rolling snapshot of your current state will be saved automatically before restoring.</p>
+    <div class="diff-grid">
+      <div class="diff-box"><small>Total XP</small><strong>${newXp.toLocaleString()} <span class="${xpDelta>=0?'delta-pos':'delta-neg'}" style="font-size:11px">(${xpDelta>=0?'+':''}${xpDelta.toLocaleString()})</span></strong></div>
+      <div class="diff-box"><small>Level / Rank</small><strong>Lv ${next.level} · ${rankFor(next.level).r}</strong></div>
+      <div class="diff-box"><small>Objectives</small><strong>${newQ} <span style="font-size:11px;color:var(--muted)">(was ${curQ})</span></strong></div>
+      <div class="diff-box"><small>History Days</small><strong>${newD} <span style="font-size:11px;color:var(--muted)">(was ${curD})</span></strong></div>
+      <div class="diff-box"><small>Savings Daily</small><strong>${savD} / 365</strong></div>
+      <div class="diff-box"><small>Savings Paydays</small><strong>${savP} / 12</strong></div>
+    </div>`;
+  document.getElementById('importDiffModal').classList.add('open');
+}
+function closeImportDiff(){
+  pendingImportData = null;
+  document.getElementById('importDiffModal').classList.remove('open');
+}
+async function confirmPendingImport(){
+  if(!pendingImportData) return;
+  const prevActiveRank = state._lastRank || rankFor(state.level).r;
+  await saveSnapshot('Before import');
+  state = normalize(pendingImportData.parsed);
+  state._lastReconcile = shiftDateKey(todayKey(), -1);
+  syncProgression();
+  recomputeStreak();
+  state._lastRank = prevActiveRank;
+  _pendingRankReason = 'restore';
+  log('backup', 'Imported backup: ' + pendingImportData.fileName);
+  closeImportDiff();
+  save(); render();
+  if(rankFor(state.level).r === prevActiveRank) notify('Backup restored');
 }
 function exportCSV(){
   let rows=[['timestamp','type','text','xp_delta','total_xp_after'],...state.history.map(h=>[new Date(h.at).toISOString(),h.type,h.text,h.xp||0,h.totalXpAfter??''])];
@@ -2449,7 +3333,7 @@ function exportCSV(){
 function resetAll(){
   if(!confirm('Erase all SOLO SYSTEM data in this browser?'))return;
   if(!confirm('Final confirmation: erase quests, profile, XP, and history?'))return;
-  state=fresh(); save(); render(); notify('System reset');
+  saveSnapshot('Before reset').finally(()=>{ state=fresh(); save(); render(); notify('System reset'); });
 }
 
 /* ---------- Rollover & Grace Period ---------- */
@@ -2470,7 +3354,7 @@ function dailyReconcile(){
         const key=day+'|'+q.id; if(state.missed[key])continue;
         state.missed[key]=true; totalMissed++; changed=true;
         const pot=Math.max(0,Number(q.customXp)||XP[q.difficulty]||25);
-        const ded=deductXP(pot*2,day); totalPenalty+=ded;
+        const ded=deductXP(pot*2,day,true); totalPenalty+=ded;
         log('missed',`Missed ${q.type}: ${q.title} · ${displayDate(day)} · penalty 2×${pot} XP`,-ded);
         if(state.settings.penalty==='strict')state.discipline=Math.max(0,state.discipline-1);
       }
@@ -2478,7 +3362,11 @@ function dailyReconcile(){
     state._lastReconcile=day; changed=true; cursor=shiftDateKey(cursor,1);
   }
   if(changed){recomputeStreak();save()}
-  if(totalMissed)notify(`${totalMissed} missed · -${totalPenalty} XP`);
+  if(totalMissed){
+    notify(`${totalMissed} missed · -${totalPenalty} XP`);
+    _pendingRankReason = 'penalty';
+    _pendingRankDelay = 300;
+  }
   return {changed};
 }
 function updateGraceBanner(){
@@ -2500,9 +3388,9 @@ function clockTick(){
 /* ---------- IndexedDB Artwork Studio ---------- */
 const ASSISTANT_DATA={"F":"assets/assistant_F.png","E":"assets/assistant_E.png","D":"assets/assistant_D.png","C":"assets/assistant_C.png","B":"assets/assistant_B.png","A":"assets/assistant_A.png","S":"assets/assistant_S.png","S+":"assets/assistant_Splus.png","S++":"assets/assistant_Splusplus.png"};
 let assistantArtCache={}, assistantDb=null, studioPendingData='';
-const DB_NAME='solo-system-silver-artwork', DB_VER=1;
+const DB_NAME='solo-system-silver-artwork', DB_VER=2;
 function assistantSrc(r){return assistantArtCache[r]||ASSISTANT_DATA[r]||''}
-function openDB(){return new Promise((res,rej)=>{if(!('indexedDB' in window))return rej();let q=indexedDB.open(DB_NAME,DB_VER);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('rankArtwork'))q.result.createObjectStore('rankArtwork',{keyPath:'rank'})};q.onsuccess=()=>{assistantDb=q.result;res(assistantDb)};q.onerror=()=>rej()})}
+function openDB(){return new Promise((res,rej)=>{if(!('indexedDB' in window))return rej();let q=indexedDB.open(DB_NAME,DB_VER);q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains('rankArtwork'))db.createObjectStore('rankArtwork',{keyPath:'rank'});if(!db.objectStoreNames.contains('snapshots'))db.createObjectStore('snapshots',{keyPath:'id'})};q.onsuccess=()=>{assistantDb=q.result;res(assistantDb)};q.onerror=()=>rej()})}
 function dbPut(rank,dataUrl){return new Promise((res,rej)=>{let tx=assistantDb.transaction('rankArtwork','readwrite');tx.objectStore('rankArtwork').put({rank,dataUrl,updatedAt:Date.now()});tx.oncomplete=res;tx.onerror=rej})}
 function dbDel(rank){return new Promise((res,rej)=>{let tx=assistantDb.transaction('rankArtwork','readwrite');tx.objectStore('rankArtwork').delete(rank);tx.oncomplete=res;tx.onerror=rej})}
 function dbAll(){return new Promise((res,rej)=>{let tx=assistantDb.transaction('rankArtwork','readonly'),q=tx.objectStore('rankArtwork').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=rej})}
@@ -2612,6 +3500,252 @@ function importStudioBackup(e){
   rd.readAsText(f);
 }
 
+
+/* ---------- ROLLING LOCAL SNAPSHOTS (IndexedDB) ---------- */
+function saveSnapshot(label='Auto'){
+  return new Promise(res => {
+    if(!assistantDb || !assistantDb.objectStoreNames.contains('snapshots')) return res();
+    try{
+      const snap = {
+        id: 'snap_' + Date.now(),
+        at: Date.now(),
+        label,
+        totalXp: state.totalXp || 0,
+        level: state.level || 1,
+        quests: (state.quests || []).length,
+        data: JSON.stringify(state)
+      };
+      const tx = assistantDb.transaction('snapshots', 'readwrite');
+      const store = tx.objectStore('snapshots');
+      store.put(snap);
+      const getAll = store.getAll();
+      getAll.onsuccess = () => {
+        const list = (getAll.result || []).sort((a,b) => b.at - a.at);
+        if(list.length > 6){
+          list.slice(6).forEach(old => store.delete(old.id));
+        }
+      };
+      tx.oncomplete = () => { renderSnapshots(); res(); };
+      tx.onerror = () => res();
+    }catch(e){ res(); }
+  });
+}
+function takeManualSnapshot(){
+  saveSnapshot('Manual').then(() => notify('Snapshot saved'));
+}
+function renderSnapshots(){
+  const el = document.getElementById('snapshotList');
+  if(!el) return;
+  if(!assistantDb || !assistantDb.objectStoreNames.contains('snapshots')){
+    el.innerHTML = '<small style="color:var(--muted)">IndexedDB unavailable</small>'; return;
+  }
+  const tx = assistantDb.transaction('snapshots', 'readonly');
+  const req = tx.objectStore('snapshots').getAll();
+  req.onsuccess = () => {
+    const list = (req.result || []).sort((a,b) => b.at - a.at);
+    if(!list.length){ el.innerHTML = '<small style="color:var(--muted)">No snapshots yet.</small>'; return; }
+    el.innerHTML = list.map(s => `
+      <div class="snapshot-row">
+        <div><strong>${esc(s.label)} · Lv ${s.level} (${Number(s.totalXp).toLocaleString()} XP)</strong><small>${new Date(s.at).toLocaleString()} · ${s.quests} objectives</small></div>
+        <div class="row" style="gap:5px">
+          <button class="btn btn-sm" onclick="restoreSnapshot('${s.id}')">Restore</button>
+          <button class="btn btn-sm" onclick="deleteSnapshot('${s.id}')">×</button>
+        </div>
+      </div>`).join('');
+  };
+}
+function restoreSnapshot(id){
+  if(!assistantDb) return;
+  const tx = assistantDb.transaction('snapshots', 'readonly');
+  const req = tx.objectStore('snapshots').get(id);
+  req.onsuccess = () => {
+    const snap = req.result; if(!snap || !snap.data) return;
+    if(!confirm('Restore this snapshot? Current data will be replaced.')) return;
+    const prevActiveRank = state._lastRank || rankFor(state.level).r;
+    state = normalize(JSON.parse(snap.data));
+    state._lastReconcile = shiftDateKey(todayKey(), -1);
+    syncProgression(); recomputeStreak();
+    state._lastRank = prevActiveRank;
+    _pendingRankReason = 'restore';
+    save(); render();
+    if(rankFor(state.level).r === prevActiveRank) notify('Snapshot restored');
+  };
+}
+function deleteSnapshot(id){
+  if(!assistantDb) return;
+  const tx = assistantDb.transaction('snapshots', 'readwrite');
+  tx.objectStore('snapshots').delete(id);
+  tx.oncomplete = () => renderSnapshots();
+}
+
+/* ---------- SMART PRE-RESET REMINDER ---------- */
+let lastReminderDay = '';
+function updateReminderUI(){
+  const btn = document.getElementById('reminderToggle');
+  const st = document.getElementById('reminderStatus');
+  const on = Boolean(state.settings && state.settings.reminder);
+  if(btn){ btn.textContent = on ? 'On' : 'Off'; btn.className = on ? 'btn btn-primary btn-sm' : 'btn btn-sm'; }
+  if(st){
+    const reset = Math.max(0, Math.min(23, Number(state.settings.resetHour)||0));
+    const nudgeHr = (reset + 22) % 24;
+    st.textContent = on ? `Nudge active at ${String(nudgeHr).padStart(2,'0')}:00 if tasks remain` : 'Quiet nudge 2 hrs before reset hour';
+  }
+}
+async function toggleReminderSetting(){
+  const next = !state.settings.reminder;
+  if(next && 'Notification' in window && Notification.permission === 'default'){
+    try{ await Notification.requestPermission(); }catch(e){}
+  }
+  state.settings.reminder = next;
+  save(); updateReminderUI();
+  notify(next ? 'Pre-reset reminder enabled' : 'Reminder turned off');
+}
+function checkPreResetReminder(){
+  if(!state.settings || !state.settings.reminder) return;
+  const now = new Date(), day = todayKey(now);
+  if(lastReminderDay === day || state.recoveryDays[day]) return;
+  const reset = Math.max(0, Math.min(23, Number(state.settings.resetHour)||0));
+  const nudgeHr = (reset + 22) % 24;
+  if(now.getHours() === nudgeHr){
+    const pending = activeQuests().filter(q => isQuestActiveOnDay(q, day) && !questDone(q, day));
+    if(pending.length > 0){
+      lastReminderDay = day;
+      const msg = `${pending.length} objective(s) left before daily reset.`;
+      if('Notification' in window && Notification.permission === 'granted'){
+        try{ new Notification('SOLO SYSTEM', { body: msg }); }catch(e){ notify(msg); }
+      } else {
+        notify(msg);
+      }
+    }
+  }
+}
+
+/* ---------- NATIVE 2027 DUAL SAVINGS TRACKER ---------- */
+const SAV_DAILY_GOAL = 66795;
+const SAV_PAYDAY_GOAL = 39000;
+const SAV_COMBINED_GOAL = SAV_DAILY_GOAL + SAV_PAYDAY_GOAL;
+const SAV_MONTHS = [
+  {name:'January',short:'Jan',days:31,payday:6000},
+  {name:'February',short:'Feb',days:28,payday:5500},
+  {name:'March',short:'Mar',days:31,payday:5000},
+  {name:'April',short:'Apr',days:30,payday:4500},
+  {name:'May',short:'May',days:31,payday:4000},
+  {name:'June',short:'Jun',days:30,payday:3500},
+  {name:'July',short:'Jul',days:31,payday:3000},
+  {name:'August',short:'Aug',days:31,payday:2500},
+  {name:'September',short:'Sep',days:30,payday:2000},
+  {name:'October',short:'Oct',days:31,payday:1500},
+  {name:'November',short:'Nov',days:30,payday:1000},
+  {name:'December',short:'Dec',days:31,payday:500}
+];
+const SAV_BUCKETS = [];
+(function buildSavBuckets(){
+  let c = 1;
+  SAV_MONTHS.forEach((m, idx) => {
+    let list = [], tot = 0;
+    for(let d = 1; d <= m.days; d++){
+      list.push({dayNum:c, amount:c, label:`${d} ${m.short}`});
+      tot += c; c++;
+    }
+    SAV_BUCKETS.push({index:idx, ...m, monthTotal:tot, daysList:list});
+  });
+})();
+let savView = 'both', savFilter = 'all';
+function fmtINR(n){ return '₹' + Number(n).toLocaleString('en-IN'); }
+
+function renderSavings(){
+  if(!state.savings) state.savings = {daily:{}, payday:{}};
+  const pGrid = document.getElementById('savPaydayGrid');
+  const mWrap = document.getElementById('savMonthsWrap');
+  if(!pGrid || !mWrap) return;
+
+  pGrid.innerHTML = SAV_BUCKETS.map(m => {
+    const t = Boolean(state.savings.payday[m.index]);
+    return `<button type="button" class="sav-payday-card ${t?'ticked':''}" onclick="toggleSavPayday(${m.index})">
+      <div class="sav-payday-top"><span class="sav-payday-month">${m.short} 2027</span><span class="sav-check">✓</span></div>
+      <div class="sav-payday-amt">${fmtINR(m.payday)}</div>
+      <div class="sav-payday-meta"><span>Grid ${fmtINR(m.monthTotal)}</span><strong>${fmtINR(m.monthTotal+m.payday)}</strong></div>
+    </button>`;
+  }).join('');
+
+  mWrap.innerHTML = SAV_BUCKETS.map(m => {
+    let mSaved = 0, mCount = 0;
+    const boxes = m.daysList.map(d => {
+      const t = Boolean(state.savings.daily[d.dayNum]);
+      if(t){ mSaved += d.amount; mCount++; }
+      let show = true;
+      if(savFilter === 'unticked') show = !t;
+      else if(savFilter === 'ticked') show = t;
+      else if(savFilter === 'high') show = d.amount >= 300;
+      return `<button type="button" class="sav-day-box ${d.amount>=300?'high':''} ${t?'ticked':''} ${show?'':'filtered-out'}" onclick="toggleSavDay(${d.dayNum})">
+        <span class="sav-d-chk">✓</span>
+        <span class="sav-d-date">${d.label}</span>
+        <span class="sav-d-amt">${fmtINR(d.amount)}</span>
+      </button>`;
+    }).join('');
+    return `<div class="sav-month-card">
+      <div class="sav-month-head">
+        <div><h4>${m.name} 2027</h4><small>Target ${fmtINR(m.monthTotal)}</small></div>
+        <div class="sav-month-stats"><strong>${fmtINR(mSaved)}</strong><span>${mCount}/${m.days}</span></div>
+      </div>
+      <div class="sav-days-grid">${boxes}</div>
+    </div>`;
+  }).join('');
+
+  let dailySaved = 0, dailyCount = 0, paydaySaved = 0, paydayCount = 0;
+  SAV_BUCKETS.forEach(m => {
+    if(state.savings.payday[m.index]){ paydaySaved += m.payday; paydayCount++; }
+    m.daysList.forEach(d => { if(state.savings.daily[d.dayNum]){ dailySaved += d.amount; dailyCount++; } });
+  });
+  const comb = dailySaved + paydaySaved;
+  const pct = Math.min(100, (comb / SAV_COMBINED_GOAL) * 100);
+  document.getElementById('savCombinedVal').textContent = fmtINR(comb);
+  document.getElementById('savCombinedPct').textContent = `${pct.toFixed(1)}%`;
+  document.getElementById('savCombinedBar').style.width = `${pct.toFixed(1)}%`;
+  document.getElementById('savDailyVal').textContent = fmtINR(dailySaved);
+  document.getElementById('savDailyMeta').textContent = `${dailyCount} / 365d`;
+  document.getElementById('savDailyBar').style.width = `${((dailySaved/SAV_DAILY_GOAL)*100).toFixed(1)}%`;
+  document.getElementById('savPaydayVal').textContent = fmtINR(paydaySaved);
+  document.getElementById('savPaydayMeta').textContent = `${paydayCount} / 12 mo`;
+  document.getElementById('savPaydayBar').style.width = `${((paydaySaved/SAV_PAYDAY_GOAL)*100).toFixed(1)}%`;
+  document.getElementById('savRemainingVal').textContent = fmtINR(Math.max(0, SAV_COMBINED_GOAL - comb));
+  document.getElementById('savRemainingMeta').textContent = `${365 - dailyCount}d · ${12 - paydayCount} paydays`;
+
+  document.getElementById('savPaydaySection').style.display = (savView === 'daily') ? 'none' : 'block';
+  document.getElementById('savDailySection').style.display = (savView === 'payday') ? 'none' : 'block';
+  document.getElementById('savFilterTabs').style.display = (savView === 'payday') ? 'none' : 'flex';
+}
+function toggleSavDay(dayNum){
+  if(!state.savings) state.savings = {daily:{}, payday:{}};
+  if(state.savings.daily[dayNum]){ delete state.savings.daily[dayNum]; notify(`Unticked Day ${dayNum}`); }
+  else { state.savings.daily[dayNum] = true; notify(`Saved ${fmtINR(dayNum)} ✓`); haptic(10); }
+  save(); renderSavings();
+}
+function toggleSavPayday(idx){
+  if(!state.savings) state.savings = {daily:{}, payday:{}};
+  const m = SAV_MONTHS[idx];
+  if(state.savings.payday[idx]){ delete state.savings.payday[idx]; notify(`Unticked ${m.short} payday`); }
+  else { state.savings.payday[idx] = true; notify(`Saved ${m.short} payday: ${fmtINR(m.payday)} ✓`); haptic(14); }
+  save(); renderSavings();
+}
+function resetSavingsTracker(){
+  if(!confirm('Reset all 2027 savings ticks?')) return;
+  state.savings = {daily:{}, payday:{}};
+  save(); renderSavings(); notify('Savings tracker reset');
+}
+document.getElementById('savViewTabs')?.addEventListener('click', e => {
+  const b = e.target.closest('[data-savview]'); if(!b) return;
+  savView = b.dataset.savview;
+  document.querySelectorAll('#savViewTabs .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderSavings();
+});
+document.getElementById('savFilterTabs')?.addEventListener('click', e => {
+  const b = e.target.closest('[data-savfilter]'); if(!b) return;
+  savFilter = b.dataset.savfilter;
+  document.querySelectorAll('#savFilterTabs .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderSavings();
+});
+
 /* ---------- Settings Listeners & Boot ---------- */
 for(let h=0;h<24;h++)document.getElementById('resetHour').insertAdjacentHTML('beforeend',`<option value="${h}">${String(h).padStart(2,'0')}:00</option>`);
 document.getElementById('penaltyMode').addEventListener('change',e=>{state.settings.penalty=e.target.value;save();notify('Penalty mode updated')});
@@ -2622,6 +3756,9 @@ document.getElementById('themeOverride').addEventListener('change',e=>{state.set
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeItem();
+    closeNavDrawer();
+    closeCeremony();
+    closeImportDiff();
     const a = document.getElementById('assistant');
     if (a && a.classList.contains('open')) toggleAssistant();
   }
@@ -2636,7 +3773,14 @@ function init(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){clockTick();render()}});
   window.addEventListener('focus',()=>{clockTick();render()});
 }
-prepareArtwork().finally(()=>{init();refreshStudio()});
+prepareArtwork().finally(()=>{
+  init(); refreshStudio(); renderSnapshots();
+  const params = new URLSearchParams(location.search);
+  const act = params.get('action');
+  if(act === 'new') openItem('daily');
+  else if(act === 'checkin') showScreen('habits');
+  else if(act === 'savings'){ showScreen('status'); setStatusTab('savings'); }
+});
 </script>
 </body>
 </html>
