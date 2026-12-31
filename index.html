@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#06080d">
-<meta name="application-version" content="4.13.0">
+<meta name="application-version" content="4.13.2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="app-icon.svg">
 <title>SOLO SYSTEM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
 <style>
 :root {
   --bg: #06080d;
@@ -243,6 +244,76 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   background: rgba(255, 255, 255, 0.035); color: var(--text-2); white-space: nowrap;
 }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+
+/* ---------- 2027 REVERSE SECONDS COUNTDOWN (HOME · RED HACKER HUD) ---------- */
+@keyframes hackerScan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(260%); }
+}
+@keyframes redPulseGlow {
+  0%, 100% { text-shadow: 0 0 10px rgba(255, 42, 68, 0.65), 0 0 22px rgba(220, 38, 38, 0.35); }
+  50% { text-shadow: 0 0 16px rgba(255, 68, 92, 0.95), 0 0 34px rgba(239, 68, 68, 0.55); }
+}
+.yr-countdown-card {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 14px; margin-bottom: 10px; border-radius: 16px;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 30, 58, 0.04) 0px, rgba(255, 30, 58, 0.04) 1px, transparent 1px, transparent 3px),
+    radial-gradient(260px 130px at 95% 50%, rgba(239, 68, 68, 0.2), transparent 72%),
+    rgba(16, 6, 10, 0.88);
+  box-shadow: inset 0 1px 0 rgba(255, 77, 109, 0.14), 0 0 20px rgba(225, 29, 72, 0.14);
+}
+.yr-countdown-card::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 35%;
+  background: linear-gradient(180deg, transparent, rgba(255, 56, 86, 0.1), transparent);
+  pointer-events: none;
+  animation: hackerScan 4.5s linear infinite;
+}
+.yr-countdown-kicker {
+  position: relative; z-index: 1;
+  font-family: "Share Tech Mono", var(--font-mono);
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #ff4d6d;
+}
+.yr-countdown-sub {
+  position: relative; z-index: 1;
+  font-family: "Share Tech Mono", var(--font-mono);
+  font-size: 11px; color: #fda4af; opacity: 0.82; margin-top: 2px;
+}
+.yr-countdown-val {
+  position: relative; z-index: 1;
+  font-family: "Share Tech Mono", var(--font-mono);
+  font-size: clamp(20px, 5vw, 27px);
+  font-weight: 400; letter-spacing: 0.1em;
+  color: #ff2a44; font-variant-numeric: tabular-nums;
+  animation: redPulseGlow 2.4s ease-in-out infinite;
+  white-space: nowrap;
+}
+.yr-countdown-unit {
+  font-family: "Share Tech Mono", var(--font-mono);
+  font-size: 11px; font-weight: 700;
+  color: #fb7185; margin-left: 5px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+:root[data-theme="light"] .yr-countdown-card {
+  background:
+    repeating-linear-gradient(0deg, rgba(220, 38, 38, 0.035) 0px, rgba(220, 38, 38, 0.035) 1px, transparent 1px, transparent 3px),
+    radial-gradient(260px 130px at 95% 50%, rgba(220, 38, 38, 0.12), transparent 72%),
+    rgba(255, 245, 247, 0.96);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+:root[data-theme="light"] .yr-countdown-kicker,
+:root[data-theme="light"] .yr-countdown-val {
+  color: #dc2626;
+  text-shadow: none;
+  animation: none;
+}
+:root[data-theme="light"] .yr-countdown-sub,
+:root[data-theme="light"] .yr-countdown-unit {
+  color: #b91c1c;
+}
 
 /* ---------- DASHBOARD HERO & QUICK ACTIONS ---------- */
 /* ---------- BIG PROFILE HERO & GLOWING XP RING ---------- */
@@ -1439,7 +1510,7 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
     </button>
     <div class="drawer-footer" style="margin-top:10px">
       <span>SOLO SYSTEM</span>
-      <span id="drawerVersion">v4.13.0</span>
+      <span id="drawerVersion">v4.13.2</span>
     </div>
   </div>
 </aside>
@@ -1535,6 +1606,14 @@ table.ref-table th { color: var(--muted); font-weight: 700; }
         <span id="totalXpText">Total · 0 XP</span>
         <span style="font-size:10.5px;color:var(--muted)">Tap photo to change</span>
       </div>
+    </div>
+
+    <div class="yr-countdown-card" id="yr2027CountdownCard" role="status" aria-live="off">
+      <div style="min-width:0">
+        <div class="yr-countdown-kicker" id="yr2027Label">2027 Countdown</div>
+        <div class="yr-countdown-sub" id="yr2027Sub">Starts 1 Jan 2027 · 31,536,000s</div>
+      </div>
+      <div class="yr-countdown-val"><span id="yr2027Secs">31,536,000</span><span class="yr-countdown-unit">s left</span></div>
     </div>
 
     <div class="dash-actions" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -3377,7 +3456,33 @@ function updateGraceBanner(){
   el.hidden=false;
   el.innerHTML=`<strong>60-min Grace Period</strong><span>${esc(displayDate(info.logDay))} stays open for <b>${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</b>.</span>`;
 }
+
+const YR_2027_START_MS = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
+const YR_2027_END_MS   = new Date(2028, 0, 1, 0, 0, 0, 0).getTime();
+const YR_2027_TOTAL_S  = Math.round((YR_2027_END_MS - YR_2027_START_MS) / 1000);
+
+function update2027Countdown(nowMs = Date.now()){
+  const valEl = document.getElementById('yr2027Secs');
+  const lblEl = document.getElementById('yr2027Label');
+  const subEl = document.getElementById('yr2027Sub');
+  if(!valEl) return;
+
+  if(nowMs < YR_2027_START_MS){
+    const untilStart = Math.max(0, Math.ceil((YR_2027_START_MS - nowMs) / 1000));
+    valEl.textContent = YR_2027_TOTAL_S.toLocaleString();
+    if(lblEl) lblEl.textContent = '2027 Full Year';
+    if(subEl) subEl.textContent = `Starts in ${untilStart.toLocaleString()}s · 1 Jan 2027`;
+    return;
+  }
+  const rem = Math.max(0, Math.floor((YR_2027_END_MS - nowMs) / 1000));
+  const pctLeft = ((rem / YR_2027_TOTAL_S) * 100).toFixed(1);
+  valEl.textContent = rem.toLocaleString();
+  if(lblEl) lblEl.textContent = '2027 Countdown';
+  if(subEl) subEl.textContent = rem > 0 ? `${pctLeft}% of 2027 remaining` : '2027 complete';
+}
+
 function clockTick(){
+  update2027Countdown();
   const before=periodInfo(new Date()).inGrace;
   const res=dailyReconcile();
   updateGraceBanner();
@@ -3768,6 +3873,7 @@ function init(){
   syncProgression();
   state.skillPoints=Math.max(state.skillPoints,Math.floor((state.level-1)/5));
   dailyReconcile();
+  update2027Countdown();
   render();
   setInterval(clockTick, 1000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){clockTick();render()}});
